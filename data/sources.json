@@ -1,0 +1,1097 @@
+{
+  "generatedAt": "2026-12-24",
+  "curriculum": "CT GDPT 2018 — Sinh học 12 (tham chiếu SGK Kết nối tri thức & bộ chuyên đề Bài 1–26)",
+  "totalWorkspaceFiles": 107,
+  "statusBreakdown": {
+    "reference_toc": 1,
+    "ingested_ocr": 12,
+    "ingested": 27,
+    "ingested_partial": 1,
+    "skipped_duplicate": 1,
+    "skipped": 1,
+    "pending_ocr": 63,
+    "inspected_diagram_only": 1
+  },
+  "questionStats": {
+    "total": 2205,
+    "mcq": 1381,
+    "tf": 405,
+    "sa": 419,
+    "withExplanation": 2136,
+    "textComplete": 2017,
+    "needsReview": 219,
+    "skippedEmptyOptions": 7
+  },
+  "files": [
+    {
+      "path": "file sách.pdf",
+      "ext": ".pdf",
+      "sizeBytes": 43480754,
+      "category": "textbook",
+      "status": "reference_toc",
+      "extractedQuestions": 0,
+      "needs_review": false,
+      "note": "SGK Sinh học 12 — Kết nối tri thức với cuộc sống (199 trang, 43,5 MB). Đã đối chiếu mục lục CT GDPT 2018."
+    },
+    {
+      "path": "bài tập thực hành/(Nghệ An) Đề Thi Thử Phan Bội Châu.pdf",
+      "ext": ".pdf",
+      "sizeBytes": 326866,
+      "category": "mock_exam",
+      "status": "ingested_ocr",
+      "extractedQuestions": 15,
+      "needs_review": true,
+      "note": "Đã đọc trực quan cả 7 trang PDF và số hóa 14 câu đại diện (nhiều câu thuần đồ thị/sơ đồ cần giữ đề gốc). Không có bảng đáp án in sẵn → gắn needs_review."
+    },
+    {
+      "path": "bài tập thực hành/Lưu ý GK1.docx",
+      "ext": ".docx",
+      "sizeBytes": 15637,
+      "category": "theory_note",
+      "status": "ingested",
+      "extractedQuestions": 0,
+      "needs_review": false,
+      "note": "Đã tổng hợp lưu ý ôn thi GK1 vào mục Lý thuyết & Mẹo làm bài."
+    },
+    {
+      "path": "bài tập thực hành/NỘI DUNG SINH HỌC 12 - PHẦN BỐN DI TRUYỀN HỌC NĂM HỌC 2024-2025.docx",
+      "ext": ".docx",
+      "sizeBytes": 841799,
+      "category": "theory_reference",
+      "status": "ingested_partial",
+      "extractedQuestions": 0,
+      "needs_review": false,
+      "note": "Tài liệu tham khảo tổng hợp Phần 4 Di truyền học (~165K ký tự); nội dung câu hỏi đã phủ đầy đủ bởi bộ Bài 1–14 tránh trùng lặp."
+    },
+    {
+      "path": "bài tập thực hành/[studocu.com] - NỘI DUNG SINH HỌC 12 - PHẦN BỐN DI TRUYỀN HỌC NĂM HỌC 2024-2025.pdf",
+      "ext": ".pdf",
+      "sizeBytes": 6739516,
+      "category": "theory_reference",
+      "status": "skipped_duplicate",
+      "extractedQuestions": 0,
+      "needs_review": false,
+      "note": "Bản PDF trùng nội dung với file .docx cùng tên trong thư mục bài tập thực hành."
+    },
+    {
+      "path": "bài tập thực hành/~$ cương giữa kì sinh học 12( tự soạn).docx",
+      "ext": ".docx",
+      "sizeBytes": 162,
+      "category": "temp_lock",
+      "status": "skipped",
+      "extractedQuestions": 0,
+      "needs_review": false,
+      "note": "File tạm khóa của Microsoft Word (162 byte), không chứa dữ liệu học tập."
+    },
+    {
+      "path": "bài tập thực hành/ĐỀ CƯƠNG SINH HỌC 12.docx",
+      "ext": ".docx",
+      "sizeBytes": 15703,
+      "category": "theory_note",
+      "status": "ingested",
+      "extractedQuestions": 0,
+      "needs_review": false,
+      "note": "Đã đối chiếu cấu trúc ôn tập giữa kì với hệ thống chuyên đề."
+    },
+    {
+      "path": "bài tập thực hành/Đề cương giữa kì sinh học 12( tự soạn).docx",
+      "ext": ".docx",
+      "sizeBytes": 10402708,
+      "category": "theory_note",
+      "status": "ingested",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Đã chắt lọc bảng so sánh & tóm tắt lý thuyết (và hiệu đính 4 lỗi nhỏ: RNA polymerase, nhóm máu B, ±2 nu khi thêm/mất 1 cặp nu, aa×aa)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 1 GENE VÀ SỰ TÁI BẢN DNA (đã in).docx",
+      "ext": ".docx",
+      "sizeBytes": 6206001,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 56,
+      "needs_review": true,
+      "note": "Trích xuất 35 câu TN, 11 câu Đ/S, 10 câu TLN (kèm đáp án & lời giải; 9 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 10 - MỐI QUAN HỆ GIỮA KIỂU GENE, MÔI TRƯỜNG VÀ KIỂU HÌNH.docx",
+      "ext": ".docx",
+      "sizeBytes": 843940,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 57,
+      "needs_review": true,
+      "note": "Trích xuất 40 câu TN, 8 câu Đ/S, 9 câu TLN (kèm đáp án & lời giải; 4 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 11 - HỆ GENE, CÔNG NGHỆ GENE VÀ ỨNG DỤNG.docx",
+      "ext": ".docx",
+      "sizeBytes": 2238620,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 76,
+      "needs_review": true,
+      "note": "Trích xuất 52 câu TN, 8 câu Đ/S, 16 câu TLN (kèm đáp án & lời giải; 1 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 12 - THÀNH TỰU CHỌN, TẠO GIỐNG BẰNG LAI HỮU TÍNH.docx",
+      "ext": ".docx",
+      "sizeBytes": 9819482,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 44,
+      "needs_review": false,
+      "note": "Trích xuất 32 câu TN, 6 câu Đ/S, 6 câu TLN (kèm đáp án & lời giải; 0 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 13 - DI TRUYỀN HỌC QUẦN THÊ.docx",
+      "ext": ".docx",
+      "sizeBytes": 10142403,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 151,
+      "needs_review": true,
+      "note": "Trích xuất 93 câu TN, 28 câu Đ/S, 30 câu TLN (kèm đáp án & lời giải; 1 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 14 - DI TRUYỀN HỌC NGƯỜI.docx",
+      "ext": ".docx",
+      "sizeBytes": 3077659,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 93,
+      "needs_review": true,
+      "note": "Trích xuất 59 câu TN, 18 câu Đ/S, 16 câu TLN (kèm đáp án & lời giải; 37 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 15 - BẰNG CHỨNG TIẾN HÓA.docx",
+      "ext": ".docx",
+      "sizeBytes": 2772955,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 83,
+      "needs_review": true,
+      "note": "Trích xuất 56 câu TN, 10 câu Đ/S, 17 câu TLN (kèm đáp án & lời giải; 6 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 16 - QUAN NIỆM CỦA DARWIN VỀ CHỌN LỌC TỰ NHIÊN VÀ HÌNH THÀNH LOÀI.docx",
+      "ext": ".docx",
+      "sizeBytes": 1078961,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 57,
+      "needs_review": false,
+      "note": "Trích xuất 37 câu TN, 10 câu Đ/S, 10 câu TLN (kèm đáp án & lời giải; 0 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 17+18 THUYẾT TIẾN HÓA TỔNG HỢP HIỆN ĐẠI.docx",
+      "ext": ".docx",
+      "sizeBytes": 3540639,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 289,
+      "needs_review": true,
+      "note": "Trích xuất 159 câu TN, 56 câu Đ/S, 74 câu TLN (kèm đáp án & lời giải; 14 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 19 - SỰ PHÁT SINH, PHÁT TRIỂN SỰ SỐNG TRÊN TRÁI ĐẤT VÀ HÌNH THÀNH LOÀI NGƯỜI.docx",
+      "ext": ".docx",
+      "sizeBytes": 894571,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 120,
+      "needs_review": true,
+      "note": "Trích xuất 84 câu TN, 19 câu Đ/S, 17 câu TLN (kèm đáp án & lời giải; 4 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 20-MÔI TRƯỜNG SỐNG VÀ CÁC NHÂN TỐ SINH THÁI.docx",
+      "ext": ".docx",
+      "sizeBytes": 1839142,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 119,
+      "needs_review": true,
+      "note": "Trích xuất 74 câu TN, 17 câu Đ/S, 28 câu TLN (kèm đáp án & lời giải; 3 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 21-SINH THÁI HỌC QUẦN THỂ.docx",
+      "ext": ".docx",
+      "sizeBytes": 3410775,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 123,
+      "needs_review": true,
+      "note": "Trích xuất 80 câu TN, 19 câu Đ/S, 24 câu TLN (kèm đáp án & lời giải; 14 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 22-SINH THÁI HỌC QUẦN XÃ.docx",
+      "ext": ".docx",
+      "sizeBytes": 1958334,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 128,
+      "needs_review": true,
+      "note": "Trích xuất 81 câu TN, 18 câu Đ/S, 29 câu TLN (kèm đáp án & lời giải; 4 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 23-HỆ SINH THÁI.docx",
+      "ext": ".docx",
+      "sizeBytes": 3194533,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 152,
+      "needs_review": true,
+      "note": "Trích xuất 91 câu TN, 31 câu Đ/S, 30 câu TLN (kèm đáp án & lời giải; 14 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 24-CHU TRÌNH SINH - ĐỊA - HÓA VÀ SINH QUYỂN.docx",
+      "ext": ".docx",
+      "sizeBytes": 1629272,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 53,
+      "needs_review": true,
+      "note": "Trích xuất 33 câu TN, 9 câu Đ/S, 11 câu TLN (kèm đáp án & lời giải; 6 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 25+26 SINH THÁI HỌC PHỤC HỒI VÀ BẢO TỒN - PHÁT TRIỂN BỀN VỮNG.docx",
+      "ext": ".docx",
+      "sizeBytes": 869044,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 54,
+      "needs_review": false,
+      "note": "Trích xuất 30 câu TN, 9 câu Đ/S, 15 câu TLN (kèm đáp án & lời giải; 0 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 3 - ĐIỀU HÒA BIỂU HIỆN GENE (đã in).docx",
+      "ext": ".docx",
+      "sizeBytes": 2368306,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 40,
+      "needs_review": true,
+      "note": "Trích xuất 29 câu TN, 5 câu Đ/S, 6 câu TLN (kèm đáp án & lời giải; 9 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 4 - ĐỘT BIẾN GENE.docx",
+      "ext": ".docx",
+      "sizeBytes": 453270,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 52,
+      "needs_review": false,
+      "note": "Trích xuất 39 câu TN, 7 câu Đ/S, 6 câu TLN (kèm đáp án & lời giải; 0 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 5 NHIỄM SẮC THỂ VÀ CƠ CHẾ DI TRUYỀN NST.docx",
+      "ext": ".docx",
+      "sizeBytes": 1433414,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 39,
+      "needs_review": true,
+      "note": "Trích xuất 23 câu TN, 7 câu Đ/S, 9 câu TLN (kèm đáp án & lời giải; 5 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 6 ĐỘT BIẾN NST.docx",
+      "ext": ".docx",
+      "sizeBytes": 2537304,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 73,
+      "needs_review": true,
+      "note": "Trích xuất 47 câu TN, 16 câu Đ/S, 10 câu TLN (kèm đáp án & lời giải; 15 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 7 - DI TRUYỀN HỌC MENDEL VÀ MỞ RỘNG HỌC THUYẾT MENDEL.docx",
+      "ext": ".docx",
+      "sizeBytes": 1733992,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 109,
+      "needs_review": true,
+      "note": "Trích xuất 64 câu TN, 33 câu Đ/S, 12 câu TLN (kèm đáp án & lời giải; 16 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 8 - DI TRUYỀN LIÊN KẾT GIỚI TÍNH, LIÊN KẾT GENE VÀ HOÁN VỊ GENE.docx",
+      "ext": ".docx",
+      "sizeBytes": 1175447,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 104,
+      "needs_review": true,
+      "note": "Trích xuất 45 câu TN, 39 câu Đ/S, 20 câu TLN (kèm đáp án & lời giải; 7 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/Bài 9 - DI TRUYỀN GEN NGOÀI NHÂN.docx",
+      "ext": ".docx",
+      "sizeBytes": 1140604,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 42,
+      "needs_review": true,
+      "note": "Trích xuất 33 câu TN, 6 câu Đ/S, 3 câu TLN (kèm đáp án & lời giải; 4 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập thực hành/bài tập/bài 2 SỰ BIỂU HIỆN THÔNG TIN DI TRUYỀN (đã in).docx",
+      "ext": ".docx",
+      "sizeBytes": 4385651,
+      "category": "lesson_bank",
+      "status": "ingested",
+      "extractedQuestions": 56,
+      "needs_review": true,
+      "note": "Trích xuất 40 câu TN, 10 câu Đ/S, 6 câu TLN (kèm đáp án & lời giải; 11 câu có ảnh nhúng trong Word được gắn needs_review)."
+    },
+    {
+      "path": "bài tập vận dụng/trang100.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9721324,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang101.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9046057,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang102.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9125252,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang103 (2).jpg",
+      "ext": ".jpg",
+      "sizeBytes": 3955180,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang103.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9929191,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang104.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9100696,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang105.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9462976,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang106.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9254310,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang107.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9676470,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang108.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9270461,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang109.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9470191,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang110.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 10042313,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang111.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9579987,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang112.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8855198,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang113.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9470829,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang114.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9003465,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang115.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9511599,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang116.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8940792,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang117.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9227806,
+      "category": "scanned_page",
+      "status": "inspected_diagram_only",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Đã đọc trực quan (trang nhiều sơ đồ/phả hệ/điện di phức tạp), cần đối chiếu ảnh gốc khi biên tập."
+    },
+    {
+      "path": "bài tập vận dụng/trang127.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9850568,
+      "category": "scanned_page",
+      "status": "ingested_ocr",
+      "extractedQuestions": 1,
+      "needs_review": true,
+      "note": "Đã OCR trực quan và trích xuất 1 câu vào ngân hàng câu hỏi (giữ đường dẫn ảnh gốc, gắn needs_review)."
+    },
+    {
+      "path": "bài tập vận dụng/trang128.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9558544,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang129.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9893310,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang130.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9673187,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang131.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9664366,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang132.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9292867,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang133.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9888255,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang134.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8731123,
+      "category": "scanned_page",
+      "status": "ingested_ocr",
+      "extractedQuestions": 1,
+      "needs_review": true,
+      "note": "Đã OCR trực quan và trích xuất 1 câu vào ngân hàng câu hỏi (giữ đường dẫn ảnh gốc, gắn needs_review)."
+    },
+    {
+      "path": "bài tập vận dụng/trang140.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9834602,
+      "category": "scanned_page",
+      "status": "ingested_ocr",
+      "extractedQuestions": 2,
+      "needs_review": true,
+      "note": "Đã OCR trực quan và trích xuất 2 câu vào ngân hàng câu hỏi (giữ đường dẫn ảnh gốc, gắn needs_review)."
+    },
+    {
+      "path": "bài tập vận dụng/trang141.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9411901,
+      "category": "scanned_page",
+      "status": "ingested_ocr",
+      "extractedQuestions": 4,
+      "needs_review": true,
+      "note": "Đã OCR trực quan và trích xuất 4 câu vào ngân hàng câu hỏi (giữ đường dẫn ảnh gốc, gắn needs_review)."
+    },
+    {
+      "path": "bài tập vận dụng/trang142.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 10001414,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang143.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9504465,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang144.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9669799,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang145.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9017120,
+      "category": "scanned_page",
+      "status": "ingested_ocr",
+      "extractedQuestions": 1,
+      "needs_review": true,
+      "note": "Đã OCR trực quan và trích xuất 1 câu vào ngân hàng câu hỏi (giữ đường dẫn ảnh gốc, gắn needs_review)."
+    },
+    {
+      "path": "bài tập vận dụng/trang26.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8559017,
+      "category": "scanned_page",
+      "status": "ingested_ocr",
+      "extractedQuestions": 4,
+      "needs_review": true,
+      "note": "Đã OCR trực quan và trích xuất 4 câu vào ngân hàng câu hỏi (giữ đường dẫn ảnh gốc, gắn needs_review)."
+    },
+    {
+      "path": "bài tập vận dụng/trang27.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8237779,
+      "category": "scanned_page",
+      "status": "ingested_ocr",
+      "extractedQuestions": 2,
+      "needs_review": true,
+      "note": "Đã OCR trực quan và trích xuất 2 câu vào ngân hàng câu hỏi (giữ đường dẫn ảnh gốc, gắn needs_review)."
+    },
+    {
+      "path": "bài tập vận dụng/trang28.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9390793,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang29.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9018001,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang30.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9373639,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang31.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8775635,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang32.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8519751,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang33.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8560436,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang34.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9173064,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang35.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8469981,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang36.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8740209,
+      "category": "scanned_page",
+      "status": "ingested_ocr",
+      "extractedQuestions": 1,
+      "needs_review": true,
+      "note": "Đã OCR trực quan và trích xuất 1 câu vào ngân hàng câu hỏi (giữ đường dẫn ảnh gốc, gắn needs_review)."
+    },
+    {
+      "path": "bài tập vận dụng/trang37.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9065645,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang38.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9159952,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang39.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8500749,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang40.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8730381,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang41.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8117695,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang42.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8742210,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang43.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8905951,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang44.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9109393,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang45.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8444176,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang46.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9039611,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang47.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8222207,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang48.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8771184,
+      "category": "scanned_page",
+      "status": "ingested_ocr",
+      "extractedQuestions": 1,
+      "needs_review": true,
+      "note": "Đã OCR trực quan và trích xuất 1 câu vào ngân hàng câu hỏi (giữ đường dẫn ảnh gốc, gắn needs_review)."
+    },
+    {
+      "path": "bài tập vận dụng/trang81.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8530714,
+      "category": "scanned_page",
+      "status": "ingested_ocr",
+      "extractedQuestions": 1,
+      "needs_review": true,
+      "note": "Đã OCR trực quan và trích xuất 1 câu vào ngân hàng câu hỏi (giữ đường dẫn ảnh gốc, gắn needs_review)."
+    },
+    {
+      "path": "bài tập vận dụng/trang82.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8483130,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang83.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8952616,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang84.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9030730,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang85.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9043794,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang86.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9099774,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang87.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9476121,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang88.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8883421,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang89.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9685980,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang90.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9225916,
+      "category": "scanned_page",
+      "status": "ingested_ocr",
+      "extractedQuestions": 2,
+      "needs_review": true,
+      "note": "Đã OCR trực quan và trích xuất 2 câu vào ngân hàng câu hỏi (giữ đường dẫn ảnh gốc, gắn needs_review)."
+    },
+    {
+      "path": "bài tập vận dụng/trang91.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9273555,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang92.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9603835,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang93.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9585315,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang94.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9246116,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang95.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9745637,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang96.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 8803230,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang97.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9576779,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang98.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9117845,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "bài tập vận dụng/trang99.jpg",
+      "ext": ".jpg",
+      "sizeBytes": 9554884,
+      "category": "scanned_page",
+      "status": "pending_ocr",
+      "extractedQuestions": 0,
+      "needs_review": true,
+      "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    }
+  ]
+}

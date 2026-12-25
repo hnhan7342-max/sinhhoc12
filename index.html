@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sinh Học 12 Hub — Kiến Thức &amp; Luyện Thi CT GDPT 2018</title>
+  <!-- Critical inline fallback CSS: guarantees hidden tabs, readable spacing, and stacked mobile layout even if ./styles.css fails (e.g. Android content:// viewer) -->
+  <style id="criticalFallbackCss">
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 15px; line-height: 1.5; background: #f3f7f5; color: #122620; overflow-x: hidden; }
+    .hidden { display: none !important; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .app-shell { max-width: 1360px; margin: 0 auto; padding: 14px; }
+    .topbar { background: #fff; border-bottom: 1px solid #d7e3dd; padding: 8px 12px; }
+    .topbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .main-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-tab { padding: 7px 10px; border: 1px solid #b8ccc3; border-radius: 8px; background: #fff; color: #122620; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .nav-tab.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .filter-grid, .calc-inputs, .preset-row, .sources-filters { display: flex; flex-direction: column; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    select, input[type="text"], input[type="search"], input[type="number"] { max-width: 100%; padding: 8px 10px; border: 1px solid #b8ccc3; border-radius: 8px; font-size: 15px; }
+    .asset-error-banner {
+      background: #fef2f2; color: #7f1d1d; border: 1.5px solid #ef4444;
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; font-size: 14px; line-height: 1.55;
+    }
+    .asset-error-banner h3 { margin: 0 0 6px; font-size: 15.5px; color: #991b1b; }
+    .asset-error-banner ul { margin: 6px 0 8px; padding-left: 20px; }
+    .asset-error-banner code { background: #fee2e2; color: #7f1d1d; padding: 1px 5px; border-radius: 4px; font-family: monospace; font-size: 0.9em; word-break: break-all; }
+    .asset-error-banner p { margin: 6px 0 0; }
+    @media (min-width: 821px) {
+      .filter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .calc-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .preset-row, .sources-filters { flex-direction: row; flex-wrap: wrap; }
+    }
+  </style>
+  <script>
+    window.__BIO_FAILED_ASSETS = [];
+    window.__BIO_MARK_FAIL = function (path) {
+      if (window.__BIO_FAILED_ASSETS.indexOf(path) === -1) {
+        window.__BIO_FAILED_ASSETS.push(path);
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./styles.css" onerror="window.__BIO_MARK_FAIL('./styles.css')" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button id="sidebarToggle" class="icon-btn mobile-only" aria-label="Mở danh mục bài học" title="Danh mục bài học">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="brand" role="button" tabindex="0" id="brandHome">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M7 4c0 6 14 6 14 10s-14 4-14 10"/>
+              <path d="M21 4c0 6-14 6-14 10s14 4 14 10"/>
+              <path d="M9 8h10M8 14h12M9 20h10" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Sinh Học 12 Hub</div>
+            <div class="brand-sub">CT GDPT 2018 · Ôn thi TN THPT &amp; ĐGNL</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-tab active" data-view="theory">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Lý thuyết</span>
+        </button>
+        <button class="nav-tab" data-view="practice">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Luyện tập &amp; Thi thử</span>
+        </button>
+        <button class="nav-tab" data-view="formulas">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg>
+          <span>Công thức</span>
+        </button>
+        <button class="nav-tab" data-view="progress">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <span>Tiến độ &amp; Nguồn</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Chế độ Sáng / Tối">
+          <svg id="themeIconSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile backdrop for theory sidebar -->
+  <div id="sidebarBackdrop" class="backdrop hidden"></div>
+
+  <!-- Main Workspace -->
+  <main class="app-shell">
+    <noscript>
+      <div class="asset-error-banner" role="alert">
+        <h3>Trình duyệt đang tắt JavaScript</h3>
+        <p>Vui lòng bật JavaScript để tải lý thuyết, flashcard và ngân hàng 2.205 câu hỏi Sinh học 12.</p>
+      </div>
+    </noscript>
+    <div id="assetErrorBanner" class="asset-error-banner hidden" role="alert"></div>
+
+    <!-- ==================== VIEW 1: THEORY & FLASHCARD ==================== -->
+    <section id="view-theory" class="view active">
+      <div class="theory-layout">
+        <!-- Collapsible Sidebar -->
+        <aside id="theorySidebar" class="sidebar" aria-label="Mục lục chuyên đề Sinh học 12">
+          <div class="sidebar-header">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input id="theorySearch" type="search" placeholder="Tìm từ khóa (DNA, operon, Hardy…)" autocomplete="off" />
+              <button id="theorySearchClear" class="clear-x hidden" title="Xóa tìm kiếm">×</button>
+            </div>
+            <div class="sidebar-meta">
+              <span id="sidebarProgressText">Đã thuộc 0/24 bài</span>
+              <button id="btnExpandAll" class="link-btn">Thu gọn</button>
+            </div>
+            <div class="progress-track"><div id="sidebarProgressBar" class="progress-fill" style="width:0%"></div></div>
+          </div>
+          <div id="topicTree" class="topic-tree"></div>
+        </aside>
+
+        <!-- Theory Content Area -->
+        <div class="theory-content">
+          <div class="theory-toolbar">
+            <div class="segmented" role="tablist">
+              <button id="modeSummary" class="seg-btn active" role="tab">Tóm tắt &amp; Công thức</button>
+              <button id="modeFlashcard" class="seg-btn" role="tab">Thẻ ghi nhớ (Flashcard)</button>
+            </div>
+            <div class="theory-toolbar-right">
+              <button id="btnShowExamTips" class="btn btn-soft btn-sm">Lưu ý GK1</button>
+              <button id="btnPracticeThisLesson" class="btn btn-primary btn-sm">Luyện bài này →</button>
+            </div>
+          </div>
+
+          <div id="examTipsPanel" class="tips-banner hidden">
+            <div class="tips-head">
+              <strong>📌 Lưu ý trọng tâm ôn thi giữa kì &amp; tốt nghiệp (trích từ <code>Lưu ý GK1.docx</code>)</strong>
+              <button id="btnCloseTips" class="clear-x" title="Đóng">×</button>
+            </div>
+            <ul id="examTipsList" class="tips-list"></ul>
+          </div>
+
+          <div id="theorySearchResults" class="search-results hidden"></div>
+          <div id="lessonDetail" class="lesson-detail"></div>
+
+          <!-- Flashcard Area -->
+          <div id="flashcardPanel" class="flashcard-panel hidden">
+            <div class="fc-controls">
+              <select id="fcScope" class="input-select">
+                <option value="lesson">Flashcard bài đang xem</option>
+                <option value="topic">Flashcard cả chuyên đề</option>
+                <option value="all">Toàn bộ Flashcard lớp 12</option>
+                <option value="review">Chỉ thẻ cần ôn lại</option>
+              </select>
+              <button id="fcShuffle" class="btn btn-soft btn-sm">Xáo trộn</button>
+              <span id="fcCounter" class="fc-counter">0 / 0</span>
+            </div>
+
+            <div class="fc-stage">
+              <div id="fcCard" class="fc-card" tabindex="0" role="button" aria-label="Nhấn để lật thẻ">
+                <div class="fc-card-inner">
+                  <div class="fc-face fc-front">
+                    <span id="fcLessonBadge" class="badge"></span>
+                    <div id="fcQuestion" class="fc-text"></div>
+                    <span class="fc-hint">Nhấn thẻ hoặc phím <kbd>Space</kbd> để xem đáp án</span>
+                  </div>
+                  <div class="fc-face fc-back">
+                    <span class="badge badge-teal">Đáp án &amp; ghi nhớ nhanh</span>
+                    <div id="fcAnswer" class="fc-text"></div>
+                    <span class="fc-hint">Dùng phím <kbd>←</kbd> <kbd>→</kbd> để chuyển thẻ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fc-actions">
+              <button id="fcPrev" class="btn btn-outline">← Thẻ trước</button>
+              <button id="fcMarkReview" class="btn btn-warn-soft">Cần ôn lại</button>
+              <button id="fcMarkMastered" class="btn btn-success-soft">✓ Đã nhớ</button>
+              <button id="fcNext" class="btn btn-outline">Thẻ sau →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRACTICE & MOCK TESTS ==================== -->
+    <section id="view-practice" class="view">
+      <!-- Setup Screen -->
+      <div id="practiceSetup" class="practice-setup">
+        <div class="hero-card">
+          <div>
+            <h1>Ngân hàng Luyện tập &amp; Thi thử Sinh học 12</h1>
+            <p class="muted" id="bankStatsSubtitle">Đang tải ngân hàng câu hỏi…</p>
+          </div>
+          <div class="preset-row">
+            <button class="preset-chip" data-preset="free">Luyện tự do (15 câu)</button>
+            <button class="preset-chip preset-highlight" data-preset="thpt2025">Đề thi thử chuẩn TN THPT (28 câu · 50 phút)</button>
+            <button class="preset-chip" data-preset="pbc">Đề Chuyên Phan Bội Châu (PDF)</button>
+            <button class="preset-chip" data-preset="starred">Câu gắn sao (<span id="starredCountChip">0</span>)</button>
+            <button class="preset-chip" data-preset="review">Câu OCR / cần rà soát</button>
+          </div>
+        </div>
+
+        <div class="card filter-card">
+          <h2 class="card-title">Tùy chỉnh bộ câu hỏi</h2>
+          <div class="filter-grid">
+            <label class="field">
+              <span>Chuyên đề</span>
+              <select id="fTopic" class="input-select">
+                <option value="all">Tất cả 5 chuyên đề</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Bài học cụ thể</span>
+              <select id="fLesson" class="input-select">
+                <option value="all">Tất cả bài học</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Dạng câu hỏi</span>
+              <select id="fType" class="input-select">
+                <option value="all">Tất cả dạng (MCQ + Đ/S + TLN)</option>
+                <option value="mcq">Trắc nghiệm 4 lựa chọn</option>
+                <option value="tf">Trắc nghiệm Đúng / Sai (4 ý)</option>
+                <option value="sa">Trắc nghiệm Trả lời ngắn</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Mức độ</span>
+              <select id="fDiff" class="input-select">
+                <option value="all">Tất cả mức độ</option>
+                <option value="remember">Nhận biết</option>
+                <option value="understand">Thông hiểu</option>
+                <option value="apply">Vận dụng</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Số lượng câu</span>
+              <select id="fCount" class="input-select">
+                <option value="10">10 câu</option>
+                <option value="15" selected>15 câu</option>
+                <option value="20">20 câu</option>
+                <option value="28">28 câu</option>
+                <option value="40">40 câu</option>
+                <option value="all">Tất cả câu phù hợp</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Đồng hồ đếm ngược</span>
+              <select id="fTimer" class="input-select">
+                <option value="0">Không giới hạn thời gian</option>
+                <option value="15">15 phút</option>
+                <option value="30">30 phút</option>
+                <option value="50">50 phút (chuẩn TN THPT)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="filter-toggles">
+            <label class="check-label">
+              <input id="fExcludeImg" type="checkbox" checked />
+              <span>Ẩn câu phụ thuộc hình/sơ đồ nhúng trong file Word (đảm bảo đọc trọn vẹn 100%)</span>
+            </label>
+            <label class="check-label">
+              <input id="fOnlyStarred" type="checkbox" />
+              <span>Chỉ lấy câu đã gắn sao (★)</span>
+            </label>
+            <label class="check-label">
+              <input id="fOnlyReview" type="checkbox" />
+              <span>Chỉ lấy câu OCR / gắn cờ <code>needs_review</code></span>
+            </label>
+            <label class="check-label">
+              <input id="fShuffle" type="checkbox" checked />
+              <span>Trộn ngẫu nhiên thứ tự câu hỏi</span>
+            </label>
+          </div>
+
+          <div class="filter-footer">
+            <div id="matchCountText" class="match-count">Phù hợp: <strong>0</strong> câu hỏi</div>
+            <button id="btnStartQuiz" class="btn btn-primary btn-lg">Bắt đầu làm bài</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Quiz Screen -->
+      <div id="practiceRunner" class="practice-runner hidden">
+        <div class="quiz-topbar card">
+          <div class="quiz-top-left">
+            <button id="btnExitQuiz" class="btn btn-soft btn-sm">← Đổi đề</button>
+            <div class="quiz-title-wrap">
+              <strong id="quizModeTitle">Luyện tập</strong>
+              <span id="quizProgressLabel" class="muted-sm">0 / 0 câu đã trả lời</span>
+            </div>
+          </div>
+          <div class="quiz-top-right">
+            <div id="timerDisplay" class="timer-pill hidden">50:00</div>
+            <button id="btnSubmitQuiz" class="btn btn-primary btn-sm">Nộp bài &amp; Chấm điểm</button>
+          </div>
+        </div>
+
+        <div class="quiz-layout">
+          <div id="quizBody" class="quiz-body"></div>
+          <aside class="quiz-side card">
+            <div class="palette-head">
+              <strong>Bảng câu hỏi</strong>
+              <span id="paletteScorePreview" class="muted-sm"></span>
+            </div>
+            <div id="questionPalette" class="question-palette"></div>
+            <div class="palette-legend">
+              <span><i class="dot dot-ans"></i>Đã làm</span>
+              <span><i class="dot dot-ok"></i>Đúng</span>
+              <span><i class="dot dot-bad"></i>Sai</span>
+              <span><i class="dot dot-star"></i>Gắn sao</span>
+            </div>
+            <button id="btnRetryWrongSide" class="btn btn-warn-soft btn-sm full-w hidden">Làm lại câu sai</button>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Result Banner (shown above questions after submit) -->
+      <div id="quizResultBanner" class="card result-banner hidden"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: FORMULAS & CALCULATORS ==================== -->
+    <section id="view-formulas" class="view">
+      <div class="section-head">
+        <div>
+          <h1>Công thức &amp; Máy tính nhanh Sinh học 12</h1>
+          <p class="muted">Tra cứu công thức tính số nu, chiều dài DNA, liên kết H, tần số allele, cân bằng Hardy–Weinberg và tính nhanh ngay trên trình duyệt.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <!-- DNA Calculator -->
+        <div class="card calc-card">
+          <div class="calc-head">
+            <span class="badge badge-teal">Di truyền phân tử</span>
+            <h2>Máy tính DNA &amp; Đột biến điểm</h2>
+          </div>
+          <div class="calc-inputs">
+            <label class="field">
+              <span>Nhập theo</span>
+              <select id="dnaInputMode" class="input-select">
+                <option value="N">Tổng số nucleotide (N)</option>
+                <option value="L">Chiều dài L (Å)</option>
+                <option value="pairs">Số cặp nucleotide (N/2)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span id="dnaValLabel">Tổng số nu (N)</span>
+              <input id="dnaVal" type="number" class="input-text" value="3000" min="6" step="2" />
+            </label>
+            <label class="field">
+              <span>% Adenine (%A)</span>
+              <input id="dnaPctA" type="number" class="input-text" value="20" min="0" max="50" step="0.5" />
+            </label>
+            <label class="field">
+              <span>Số lần tái bản (k)</span>
+              <input id="dnaRep" type="number" class="input-text" value="3" min="0" max="20" step="1" />
+            </label>
+          </div>
+          <div id="dnaCalcOutput" class="calc-output"></div>
+        </div>
+
+        <!-- Hardy-Weinberg Calculator -->
+        <div class="card calc-card">
+          <div class="calc-head">
+            <span class="badge badge-blue">Di truyền quần thể</span>
+            <h2>Máy tính Hardy–Weinberg &amp; Tự thụ phấn</h2>
+          </div>
+          <div class="calc-inputs">
+            <label class="field">
+              <span>Tỉ lệ AA (d)</span>
+              <input id="hwAA" type="number" class="input-text" value="0.4" min="0" max="1" step="0.01" />
+            </label>
+            <label class="field">
+              <span>Tỉ lệ Aa (h)</span>
+              <input id="hwAa" type="number" class="input-text" value="0.5" min="0" max="1" step="0.01" />
+            </label>
+            <label class="field">
+              <span>Tỉ lệ aa (r)</span>
+              <input id="hwee" type="number" class="input-text" value="0.1" min="0" max="1" step="0.01" />
+            </label>
+            <label class="field">
+              <span>Thế hệ tự thụ (n)</span>
+              <input id="hwGen" type="number" class="input-text" value="3" min="0" max="15" step="1" />
+            </label>
+          </div>
+          <div id="hwCalcOutput" class="calc-output"></div>
+        </div>
+      </div>
+
+      <div class="card formulas-sheet">
+        <div class="formulas-sheet-head">
+          <h2>Bảng tổng hợp công thức giải nhanh</h2>
+          <input id="formulaFilter" type="search" class="input-text input-sm" placeholder="Lọc công thức…" />
+        </div>
+        <div id="allFormulasList" class="formulas-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PROGRESS & SOURCES ==================== -->
+    <section id="view-progress" class="view">
+      <div class="section-head">
+        <div>
+          <h1>Tiến độ học tập &amp; Hồ sơ nguồn tài liệu</h1>
+          <p class="muted">Dữ liệu tiến độ, câu gắn sao và lịch sử thi thử được lưu tự động trên trình duyệt (<code>localStorage</code>).</p>
+        </div>
+        <button id="btnResetProgress" class="btn btn-danger-soft btn-sm">Xóa dữ liệu tiến độ</button>
+      </div>
+
+      <div class="stats-grid" id="progressKpis"></div>
+
+      <div class="card">
+        <h2 class="card-title">Lịch sử luyện tập &amp; thi thử</h2>
+        <div id="historyContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="sources-head">
+          <div>
+            <h2 class="card-title">Hồ sơ tài liệu local (<code>data/sources.json</code>)</h2>
+            <p class="muted-sm" id="sourcesSummaryText"></p>
+          </div>
+          <div class="sources-filters">
+            <select id="srcStatusFilter" class="input-select input-sm">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="ingested">Đã trích xuất (.docx)</option>
+              <option value="ingested_ocr">Đã OCR (PDF / ảnh)</option>
+              <option value="pending_ocr">Chờ OCR (ảnh sách)</option>
+              <option value="reference_toc">SGK tham chiếu</option>
+              <option value="skipped">Đã bỏ qua / trùng</option>
+            </select>
+            <input id="srcSearch" type="search" class="input-text input-sm" placeholder="Tìm tên file…" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="sourcesTable">
+            <thead>
+              <tr>
+                <th>Đường dẫn file</th>
+                <th>Loại</th>
+                <th>Trạng thái</th>
+                <th>Số câu</th>
+                <th>Ghi chú</th>
+              </tr>
+            </thead>
+            <tbody id="sourcesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Sinh Học 12 Hub · Chuẩn CT GDPT 2018 · Chạy offline hoàn toàn (không cần cài Node/Server).</span>
+      <span>Tệp gốc trong workspace được giữ nguyên vẹn — không xóa hay ghi đè.</span>
+    </div>
+  </footer>
+
+  <!-- Data scripts (zero-CORS, relative paths work on file://, GitHub Pages & Vercel) -->
+  <script src="./data/topics.js" onerror="window.__BIO_MARK_FAIL('./data/topics.js')"></script>
+  <script src="./data/questions.js" onerror="window.__BIO_MARK_FAIL('./data/questions.js')"></script>
+  <script src="./data/sources.js" onerror="window.__BIO_MARK_FAIL('./data/sources.js')"></script>
+  <script src="./app.js" onerror="window.__BIO_MARK_FAIL('./app.js')"></script>
+
+  <!-- Loader & Fallback Guard (prevents stuck "Đang tải..." on Android content:// or missing assets) -->
+  <script>
+    (function () {
+      var failed = (window.__BIO_FAILED_ASSETS || []).slice();
+      function addFail(path) {
+        if (failed.indexOf(path) === -1) failed.push(path);
+      }
+
+      // Verify stylesheet actually applied (catches silent failures in some WebViews)
+      var primaryVar = '';
+      try {
+        primaryVar = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+      } catch (e) {}
+      if (!primaryVar) addFail('./styles.css');
+
+      // Verify required data globals & app boot
+      if (!Array.isArray(window.BIO_TOPICS) || window.BIO_TOPICS.length === 0) addFail('./data/topics.js');
+      if (!Array.isArray(window.BIO_QUESTIONS) || window.BIO_QUESTIONS.length === 0) addFail('./data/questions.js');
+      if (!window.BIO_SOURCES || !Array.isArray(window.BIO_SOURCES.files)) addFail('./data/sources.js');
+      if (!window.__BIO_APP_READY) addFail('./app.js');
+
+      if (failed.length > 0) {
+        var isContentUri = location.protocol === 'content:';
+        var banner = document.getElementById('assetErrorBanner');
+        if (banner) {
+          var listHtml = failed.map(function (p) { return '<li><code>' + p + '</code></li>'; }).join('');
+          var reason = isContentUri
+            ? 'Bạn đang mở trực tiếp tệp qua giao thức <code>content://</code> trên Android (trình xem tệp/Zalo/Drive). Chế độ này chỉ cấp quyền đọc duy nhất tệp <code>index.html</code> và chặn mọi tệp phụ nằm cạnh nó.'
+            : 'Một số tệp tài nguyên đi kèm không tải được (có thể do thiếu tệp, đổi tên thư mục, hoặc mở lẻ riêng <code>index.html</code>).';
+          banner.innerHTML =
+            '<h3>Không tải được đầy đủ tài nguyên website</h3>' +
+            '<p>' + reason + '</p>' +
+            '<ul>' + listHtml + '</ul>' +
+            '<p><strong>Cách khắc phục:</strong> (1) Trên điện thoại, hãy mở bản gộp 1 tệp <code>sinh-hoc-12-standalone.html</code>; (2) Mở link chia sẻ online (GitHub Pages / Vercel); hoặc (3) Giải nén toàn bộ thư mục rồi mở bằng trình duyệt máy tính / <code>python -m http.server 8000</code>.</p>';
+          banner.classList.remove('hidden');
+        }
+
+        // Never stay stuck on "Đang tải ngân hàng câu hỏi..."
+        var sub = document.getElementById('bankStatsSubtitle');
+        if (sub && failed.indexOf('./data/questions.js') !== -1) {
+          sub.innerHTML = '<strong style="color:#b91c1c;">Lỗi tải dữ liệu:</strong> Không thể nạp <code>./data/questions.js</code> (0 câu hỏi khả dụng). Vui lòng xem hướng dẫn phía trên.';
+        }
+        var matchEl = document.getElementById('matchCountText');
+        if (matchEl && failed.indexOf('./data/questions.js') !== -1) {
+          matchEl.innerHTML = '<strong style="color:#b91c1c;">Lỗi nạp ./data/questions.js</strong>';
+        }
+        var detail = document.getElementById('lessonDetail');
+        if (detail && !detail.innerHTML.trim() && failed.indexOf('./data/topics.js') !== -1) {
+          detail.innerHTML = '<div class="asset-error-banner"><strong>Chưa nạp được dữ liệu bài học:</strong> Thiếu tệp <code>./data/topics.js</code>.</div>';
+        }
+        var startBtn = document.getElementById('btnStartQuiz');
+        if (startBtn && failed.indexOf('./data/questions.js') !== -1) startBtn.disabled = true;
+
+        // Provide fallback tab switching when app.js failed to load so sections don't all pile up
+        if (!window.__BIO_APP_READY) {
+          var tabs = document.querySelectorAll('.nav-tab[data-view]');
+          var views = document.querySelectorAll('.view');
+          tabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+              var target = tab.getAttribute('data-view');
+              tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+              views.forEach(function (v) { v.classList.toggle('active', v.id === 'view-' + target); });
+              window.scrollTo(0, 0);
+            });
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
