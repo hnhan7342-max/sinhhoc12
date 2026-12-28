@@ -646,6 +646,58 @@ html[data-theme="dark"] .score-circle { color: #052e2b; }
 .tb-item { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; font-size: 12.5px; }
 .tb-row { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 5px; }
 
+/* ==================== VIEW: ÔN THI (ĐẶC TẢ) ==================== */
+.exam-hero { display: flex; flex-direction: column; gap: 14px; }
+.exam-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.exam-hero h1 { font-size: 22px; margin: 6px 0 4px; }
+.exam-progress-box {
+  min-width: 210px; padding: 12px 14px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.exam-progress-box strong { font-size: 16px; color: var(--primary); font-family: ui-monospace, Consolas, monospace; }
+.exam-subbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding-top: 12px; border-top: 1px solid var(--border);
+}
+.exam-filter-pills, .exam-q-filters, .exam-q-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.exam-pill, .exam-qf-btn {
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-muted);
+  font: inherit; font-size: 13px; font-weight: 600;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  transition: all 0.14s;
+}
+.exam-pill:hover, .exam-qf-btn:hover { border-color: var(--primary); color: var(--primary); }
+.exam-pill.active, .exam-qf-btn.active {
+  background: var(--primary); border-color: var(--primary); color: #fff;
+}
+html[data-theme="dark"] .exam-pill.active,
+html[data-theme="dark"] .exam-qf-btn.active { color: #052e2b; }
+
+.exam-panel { display: flex; flex-direction: column; gap: 16px; }
+.exam-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.exam-matrix-list { display: flex; flex-direction: column; gap: 8px; }
+.exam-matrix-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 11px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-alt);
+  cursor: pointer; transition: border-color 0.14s;
+}
+.exam-matrix-item:hover { border-color: var(--primary); }
+.exam-matrix-item input { accent-color: var(--primary); width: 17px; height: 17px; margin-top: 3px; flex-shrink: 0; }
+.exam-matrix-item.done .exam-m-req { text-decoration: line-through; color: var(--text-muted); }
+.exam-m-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; margin-bottom: 4px; }
+.exam-m-req { font-size: 13.8px; line-height: 1.5; margin-bottom: 4px; }
+.exam-theory-cards { display: flex; flex-direction: column; gap: 14px; }
+.exam-cta-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+}
+.exam-q-toolbar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px 16px;
+}
+
 /* ==================== VIEW 3: FORMULAS ==================== */
 .section-head {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
@@ -745,7 +797,12 @@ html[data-theme="dark"] .score-circle { color: #052e2b; }
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
     box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
   }
-  .nav-tab { flex: 1; min-width: 0; flex-direction: column; gap: 2px; font-size: 11px; padding: 6px 4px; text-align: center; }
+  .nav-tab { flex: 1; min-width: 0; flex-direction: column; gap: 2px; font-size: 10.5px; padding: 6px 2px; text-align: center; }
+  .nav-tab span { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .exam-progress-box { width: 100%; min-width: 0; }
+  .exam-subbar { flex-direction: column; align-items: stretch; }
+  .exam-q-toolbar { flex-direction: column; align-items: stretch; }
+  .exam-q-actions { justify-content: space-between; }
   .app-shell { padding: 14px 12px calc(92px + env(safe-area-inset-bottom, 0px)); }
   .footer { margin-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   .card { padding: 15px; }

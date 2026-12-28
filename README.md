@@ -11,8 +11,10 @@ Website học tập và luyện thi **Sinh học 12** (ôn thi Tốt nghiệp TH
   - Tìm kiếm từ khóa tức thì kèm tô sáng kết quả.
   - Tóm tắt ngắn gọn, bảng so sánh trực quan, công thức giải nhanh, hộp **Lưu ý GK1**.
   - Chế độ **Thẻ ghi nhớ (Flashcard)** lật thẻ bằng chuột hoặc phím `Space`, `←`, `→` và đánh dấu *Đã nhớ / Cần ôn lại*.
-- **Luyện tập & Thi thử (2.205 câu hỏi):**
-  - Gồm `1.381` câu trắc nghiệm 4 lựa chọn, `405` câu Đúng/Sai (4 ý) và `419` câu Trả lời ngắn (`96,9%` có lời giải chi tiết).
+- **Ôn thi (tách riêng khỏi Lý thuyết — bám sát thư mục `đặc tả/`):**
+  - Gồm 2 phần con độc lập: **Lý thuyết theo đặc tả** (ma trận 13 yêu cầu cần đạt có tích chọn tiến độ, 5 mạch lý thuyết, công thức, bảng so sánh *Thi tập trung vs Tại lớp*) và **Bài tập theo đặc tả (21 câu)** lọc theo đề & dạng câu (`P.I` / `P.II` / `P.III`), chấm điểm ngay thang 10.
+- **Luyện tập & Thi thử (2.226 câu hỏi):**
+  - Gồm `1.391` câu trắc nghiệm 4 lựa chọn, `410` câu Đúng/Sai (4 ý) và `425` câu Trả lời ngắn (`96,9%` có lời giải chi tiết).
   - Lọc theo Chuyên đề, Bài học, Dạng câu hỏi, Mức độ (`Nhận biết` / `Thông hiểu` / `Vận dụng`), câu gắn sao (`★`) và câu OCR cần rà soát (`needs_review`).
   - Hỗ trợ kiểm tra từng câu, đồng hồ đếm ngược tùy chọn, chấm điểm chuẩn thi TN THPT 2025+ (quy đổi thang 10) và nút **Làm lại câu sai**.
 - **Công thức & Máy tính nhanh:** Tính tự động các chỉ số **DNA / Đột biến điểm** (`N`, `L`, `C`, `H`, `A/T/G/C`, phosphodiester, `aa`, sau `k` lần tái bản) và **Hardy–Weinberg / Tự thụ phấn**.
@@ -30,7 +32,7 @@ Website học tập và luyện thi **Sinh học 12** (ôn thi Tốt nghiệp TH
 ├── README.md                    # Tài liệu hướng dẫn này
 └── data/
     ├── topics.js                # Lý thuyết, công thức, bảng so sánh, flashcard & lưu ý GK1
-    ├── questions.js             # Ngân hàng 2.205 câu hỏi (MCQ, Đúng/Sai, Trả lời ngắn)
+    ├── questions.js             # Ngân hàng 2.226 câu hỏi (MCQ, Đúng/Sai, Trả lời ngắn)
     ├── sources.json             # Hồ sơ nguồn dữ liệu (chỉ chứa đường dẫn tương đối)
     └── sources.js               # Bản sao của sources.json để chạy offline không lỗi CORS
 ```

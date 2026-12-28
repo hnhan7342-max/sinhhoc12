@@ -606,6 +606,153 @@ window.BIO_TOPICS = [
   }
 ];
 
+// Dữ liệu riêng cho tab "Ôn thi" (tách khỏi phần Lý thuyết chính)
+// Nguồn: đặc tả/đặc tả thi tập trung.docx & đặc tả/đặc tả tại lớp.docx
+window.BIO_EXAM_SPEC = {
+  id: 'dacta',
+  title: 'Ôn thi theo Đặc tả',
+  subtitle: 'Tách riêng lý thuyết & ma trận với 21 bài tập bám sát 2 đề Thi tập trung và Tại lớp (18 P.I + 4 P.II + 6 P.III).',
+  matrix: [
+    { id: 'm1', unit: '1. Di truyền giới tính & liên kết giới tính', level: 'NB', exams: ['central', 'class'], req: 'Nêu bộ NST giới tính (XX/XY ở người & thú; ZW/ZZ ở gà trống/gà mái). Nhận diện hiện tượng di truyền chéo trên X và đặc điểm gene trên vùng không tương đồng của Y.', refs: 'Tập trung: P.I C1, C2 · Tại lớp: P.I C1, C2; P.II C1(a,c)' },
+    { id: 'm2', unit: '1. Di truyền giới tính & liên kết giới tính', level: 'TH', exams: ['class'], req: 'Phân biệt kết quả lai thuận – nghịch khác nhau do gene trên NST X với do gene ngoài nhân.', refs: 'Tại lớp: P.II C1(b)' },
+    { id: 'm3', unit: '1. Di truyền giới tính & liên kết giới tính', level: 'VD', exams: ['central', 'class'], req: 'Tính tỉ lệ máu khó đông, ruồi đực mắt trắng, con đực cánh xám/F₁ từ XᴬXᵃ×XᴬY; tính xác suất con gái/con trai bị mù màu.', refs: 'Tập trung: P.I C9, C18; P.III C4 · Tại lớp: P.I C9, C18; P.II C1(d); P.III C4' },
+    { id: 'm4', unit: '2. Liên kết gene & hoán vị gene', level: 'NB', exams: ['central', 'class'], req: 'Khái niệm, ưu điểm sinh học của LKG hoàn toàn. Cơ sở tế bào học của HVG và nhà khoa học phát hiện trên ruồi giấm (Morgan).', refs: 'Tập trung: P.I C3, C4; P.II C2(a) · Tại lớp: P.I C3, C4; P.II C2(a)' },
+    { id: 'm5', unit: '2. Liên kết gene & hoán vị gene', level: 'TH', exams: ['central', 'class'], req: 'Số giao tử tối đa khi LKG/HVG; tỉ lệ lai phân tích LKG; thời điểm HVG (kì đầu I); khoảng cách gene – f – bản đồ di truyền; tính 1 loại giao tử HV từ f.', refs: 'Tập trung: P.I C10; P.II C2(b,c); P.III C2 · Tại lớp: P.I C10; P.II C2(b,c); P.III C2' },
+    { id: 'm6', unit: '2. Liên kết gene & hoán vị gene', level: 'VD', exams: ['central', 'class'], req: 'Tính tỉ lệ mỗi loại giao tử liên kết (1−f)/2 và giao tử hoán vị f/2 của cơ thể dị hợp đều AB/ab khi biết tần số hoán vị f.', refs: 'Tập trung: P.I C14; P.II C2(d) · Tại lớp: P.I C14; P.II C2(d)' },
+    { id: 'm7', unit: '3. Đột biến nhiễm sắc thể', level: 'NB', exams: ['central', 'class'], req: 'Nhận diện mất đoạn (giảm gene), đảo đoạn (không đổi lượng VCDT), thể ba (2n+1), thể không (2n−2), hội chứng Turner (2n−1, XO) và tính số NST.', refs: 'Tập trung: P.I C5, C6; P.II C3(a,b); P.III C1, C6 · Tại lớp: P.I C5, C6; P.II C3(d); P.III C1' },
+    { id: 'm8', unit: '3. Đột biến nhiễm sắc thể', level: 'TH', exams: ['central', 'class'], req: 'Chuyển đoạn không tương đồng; lặp đoạn Bar ở ruồi giấm; mất đoạn lập bản đồ gene; cơ chế tạo 4n từ 2n; dị đa bội hữu thụ; hợp tử có giao tử n−1; phản biện “mọi ĐB NST đều có lợi”.', refs: 'Tập trung: P.I C11, C15; P.II C3(c,d); P.III C3 · Tại lớp: P.I C11, C15; P.II C3(a,b,c); P.III C3' },
+    { id: 'm9', unit: '4. Di truyền học người & di truyền y học', level: 'NB', exams: ['central', 'class'], req: 'Nhận diện hội chứng đột biến số lượng NST; vai trò của chọc dò dịch ối phân tích DNA, sàng lọc trước sinh và phả hệ.', refs: 'Tập trung: P.I C7; P.II C1(b) · Tại lớp: P.I C7; P.II C4(a)' },
+    { id: 'm10', unit: '4. Di truyền học người & di truyền y học', level: 'TH', exams: ['central', 'class'], req: 'Ý nghĩa sàng lọc trước sinh; bệnh PKU (lặn NST thường); hội chứng Down (3 NST 21); tư vấn bệnh bạch tạng; xác suất con bình thường từ Aa×Aa.', refs: 'Tập trung: P.I C12, C16; P.II C1(a,c) · Tại lớp: P.I C12, C16; P.III C6' },
+    { id: 'm11', unit: '4. Di truyền học người & di truyền y học', level: 'VD', exams: ['central'], req: 'Phân tích phả hệ bệnh phenylceton niệu (PKU) xác định số người biết chắc kiểu gene và tính xác suất sinh con không mắc bệnh.', refs: 'Tập trung: P.II C1(d); P.III C5' },
+    { id: 'm12', unit: '5. Di truyền gene ngoài nhân', level: 'NB', exams: ['central', 'class'], req: 'Lý do DNA ti thể dùng trong pháp y/truy nguồn tổ tiên; thí nghiệm Correns (hoa bốn giờ); bất dục đực TBC; kết quả mẹ lá xanh × bố lá trắng.', refs: 'Tập trung: P.I C8; P.II C4(c,d) · Tại lớp: P.I C8; P.II C4(b); P.III C5' },
+    { id: 'm13', unit: '5. Di truyền gene ngoài nhân', level: 'TH/VD', exams: ['central', 'class'], req: 'Bệnh ti thể di truyền từ mẹ; lai lá khảm × lá xanh; [Tại lớp VD] thay thế ti thể (chuyển nhân trứng) và mức độ bệnh không đồng nhất giữa các con.', refs: 'Tập trung: P.I C13, C17; P.II C4(a,b) · Tại lớp: P.I C13, C17; P.II C4(c,d)' }
+  ],
+  lessons: [
+    {
+      id: 'dt1',
+      title: '1. Di truyền giới tính & liên kết giới tính',
+      summary: 'Bộ NST giới tính (XX/XY, ZZ/ZW ở gà), di truyền chéo trên X, gene trên Y và bài toán mù màu / máu khó đông.',
+      exams: ['central', 'class'],
+      bullets: [
+        '<strong>Cơ chế xác định giới tính (NB):</strong> Ở người và động vật có vú: đực <code>XY</code>, cái <code>XX</code>. Ở chim/gà: gà trống (đực) <strong><code>ZZ</code></strong>, gà mái (cái) <strong><code>ZW</code></strong>.',
+        '<strong>Gene lặn trên vùng không tương đồng của NST X (NB):</strong> Biểu hiện <strong>di truyền chéo</strong> (bố → con gái, mẹ → con trai), thường gặp ở giới đực nhiều hơn (vd: mù màu, máu khó đông, mắt trắng ruồi giấm).',
+        '<strong>Gene trên vùng không tương đồng của NST Y (NB):</strong> Chỉ truyền thẳng ở giới dị giao tử (bố → 100% con trai).',
+        '<strong>Phân biệt lai thuận – nghịch (TH — Tại lớp):</strong> Gene trên NST X phân li theo <strong>giới tính</strong>; gene ngoài nhân cho đời con <strong>luôn giống mẹ</strong> ở cả hai giới.'
+      ],
+      formulas: [
+        { label: 'Phép lai X<sup>A</sup>X<sup>a</sup> × X<sup>A</sup>Y', expr: '1 X<sup>A</sup>X<sup>A</sup> : 1 X<sup>A</sup>X<sup>a</sup> : 1 X<sup>A</sup>Y : 1 X<sup>a</sup>Y', note: 'Con đực lặn (X<sup>a</sup>Y) = 1/4 tổng F<sub>1</sub> (1/2 số con đực); con gái lặn = 0' },
+        { label: 'Mẹ mang allele lặn truyền cho con trai', expr: 'P(X<sup>a</sup> từ mẹ X<sup>A</sup>X<sup>a</sup>) = 1/2 (50%)', note: 'Xác suất sinh 1 con trai bị mù màu (X<sup>m</sup>Y) từ X<sup>M</sup>X<sup>m</sup> × X<sup>M</sup>Y = 25%' }
+      ],
+      tables: [
+        {
+          caption: 'Phân biệt nhanh: Gene trên NST X vs Gene ngoài nhân (P.II Câu 1b — Tại lớp)',
+          headers: ['Tiêu chí', 'Gene trên NST X (không tương đồng)', 'Gene ngoài nhân (ti thể, lục lạp)'],
+          rows: [
+            ['Lai thuận – nghịch', 'Khác nhau, phân li theo giới tính (di truyền chéo)', 'Khác nhau, đời con luôn giống mẹ ở cả 2 giới'],
+            ['Tỉ lệ KH đực &amp; cái', 'Không đều (gene lặn thường gặp ở XY nhiều hơn)', 'Như nhau ở cả đực và cái'],
+            ['Vai trò của bố', 'Truyền allele trên X cho 100% con gái', 'Hầu như không truyền tế bào chất cho con']
+          ]
+        }
+      ],
+      flashcards: [
+        { q: 'Bộ NST giới tính của gà trống và gà mái là gì?', a: 'Gà trống (đực): <strong>ZZ</strong> · Gà mái (cái): <strong>ZW</strong>.' },
+        { q: 'Cặp vợ chồng X<sup>M</sup>X<sup>m</sup> × X<sup>M</sup>Y có xác suất sinh con gái bị mù màu là bao nhiêu?', a: '<strong>0%</strong> (vì bố bình thường luôn truyền X<sup>M</sup> cho mọi con gái).' },
+        { q: 'Khác biệt cốt lõi khi lai thuận nghịch khác nhau do gene trên X so với ngoài nhân?', a: 'Trên X: kết quả phân hóa theo <strong>giới tính</strong> (di truyền chéo). Ngoài nhân: <strong>luôn giống mẹ</strong> ở cả 2 giới.' }
+      ]
+    },
+    {
+      id: 'dt2',
+      title: '2. Liên kết gene & hoán vị gene',
+      summary: 'Morgan & ruồi giấm, ưu điểm LKG, thời điểm xảy ra HVG (kì đầu I), bản đồ di truyền và công thức giao tử LK/HV.',
+      exams: ['central', 'class'],
+      bullets: [
+        '<strong>Nhà khoa học &amp; đối tượng (NB):</strong> Thomas Hunt Morgan phát hiện trên <strong>ruồi giấm</strong>.',
+        '<strong>Liên kết gene hoàn toàn (NB/TH):</strong> Hạn chế biến dị tổ hợp nhưng duy trì ổn định nhóm tính trạng quý. Phép lai phân tích <code>AB/ab × ab/ab</code> cho KH <strong>1 : 1</strong> (cơ thể dị hợp tạo tối đa 2 loại giao tử).',
+        '<strong>Cơ sở &amp; thời điểm HVG (NB/TH):</strong> Do trao đổi chéo giữa 2 chromatid khác nguồn trong cặp NST tương đồng ở <strong>kì đầu giảm phân I</strong>.',
+        '<strong>Bản đồ di truyền (TH):</strong> Tần số HVG (<code>f</code>) phản ánh khoảng cách tương đối giữa 2 gene (<code>1% = 1 cM</code>); gene càng xa nhau thì <code>f</code> càng lớn (tối đa 50%).'
+      ],
+      formulas: [
+        { label: 'Giao tử liên kết (dị hợp đều AB/ab)', expr: 'AB = ab = (1 − f) / 2', note: 'Ví dụ f = 24% → AB = ab = 38%' },
+        { label: 'Giao tử hoán vị (dị hợp đều AB/ab)', expr: 'Ab = aB = f / 2', note: 'Ví dụ f = 30% → Ab = aB = 15%' }
+      ],
+      tables: [],
+      flashcards: [
+        { q: 'Hoán vị gene xảy ra vào kì nào của quá trình phân bào?', a: '<strong>Kì đầu giảm phân I</strong> (do trao đổi chéo giữa 2 chromatid khác nguồn).' },
+        { q: 'Cơ thể dị hợp đều AB/ab có tần số hoán vị f = 24% tạo ra mỗi loại giao tử liên kết chiếm bao nhiêu %?', a: '<strong>38%</strong> — tính bằng (1 − 0,24) / 2.' }
+      ]
+    },
+    {
+      id: 'dt3',
+      title: '3. Đột biến nhiễm sắc thể',
+      summary: 'Mất đoạn, lặp đoạn Bar, đảo đoạn (không đổi lượng VCDT), chuyển đoạn, lệch bội (Down/Turner), tự đa bội & dị đa bội.',
+      exams: ['central', 'class'],
+      bullets: [
+        '<strong>Đột biến cấu trúc (NB/TH):</strong> <em>Mất đoạn</em> (giảm số gene, dùng lập bản đồ gene); <em>Lặp đoạn</em> (vd: mắt dẹt <strong>Bar</strong> ở ruồi giấm); <em>Đảo đoạn</em> (<strong>không làm thay đổi tổng lượng VCDT</strong>); <em>Chuyển đoạn không tương đồng</em> (làm thay đổi nhóm gene liên kết).',
+        '<strong>Đột biến lệch bội (NB/TH):</strong> Thể không (<code>2n−2</code>), thể một (<code>2n−1</code>, vd: hội chứng <strong>Turner XO = 45 NST</strong>), thể ba (<code>2n+1</code>, vd: <strong>Down 3 NST 21 = 47 NST</strong>). Giao tử <code>n</code> thụ tinh với <code>n−1</code> tạo hợp tử <code>2n−1</code>.',
+        '<strong>Đột biến đa bội (TH):</strong> Thể <code>3n</code> thường bất thụ (quả không hạt); thể <code>4n</code> hình thành từ hợp tử <code>2n</code> khi NST nhân đôi nhưng không hình thành thoi phân bào. Thể <strong>dị đa bội</strong> hữu thụ, góp phần hình thành loài mới.',
+        '<strong>Bẫy câu Đúng/Sai:</strong> Nhận định “<em>mọi đột biến NST đều có lợi</em>” là <strong>SAI</strong>.'
+      ],
+      formulas: [
+        { label: 'Số NST đột biến số lượng', expr: 'Thể không: 2n−2 | Thể một: 2n−1 | Thể ba: 2n+1 | Tứ bội: 4n', note: 'Ví dụ 2n = 24 → thể ba = 25; thể không = 22' },
+        { label: 'Thụ tinh có giao tử lệch bội', expr: 'n + (n − 1) = 2n − 1', note: 'Ví dụ 2n = 14 → 7 + 6 = 13 NST' }
+      ],
+      tables: [],
+      flashcards: [
+        { q: 'Dạng đột biến cấu trúc nào không làm thay đổi tổng lượng vật chất di truyền trên NST?', a: '<strong>Đảo đoạn</strong> (chỉ thay đổi trình tự sắp xếp gene).' },
+        { q: 'Bộ NST của người mắc hội chứng Turner (Tơcnơ) là gì?', a: '<strong>2n − 1 = 45 (XO)</strong> — đột biến lệch bội thể một.' }
+      ]
+    },
+    {
+      id: 'dt4',
+      title: '4. Di truyền học người & di truyền y học',
+      summary: 'Sàng lọc trước sinh, chọc dò dịch ối, hội chứng Down, bệnh bạch tạng, phenylceton niệu (PKU) và phân tích phả hệ.',
+      exams: ['central', 'class'],
+      bullets: [
+        '<strong>Phát hiện sớm &amp; sàng lọc trước sinh (NB/TH):</strong> Chọc dò dịch ối / sinh thiết gai nhau để phân tích <strong>DNA và NST</strong> giúp phát hiện sớm bệnh/tật di truyền (Down 3 NST 21, Turner XO, bệnh đột biến gene).',
+        '<strong>Phenylceton niệu (PKU) &amp; Bạch tạng (TH):</strong> Đều là bệnh do <strong>allele lặn nằm trên NST thường</strong> (bố và mẹ có vai trò di truyền ngang nhau).',
+        '<strong>Phân tích phả hệ PKU (VD — Thi tập trung):</strong> Đánh dấu người bệnh <code>aa</code> trước → suy ngược bố mẹ bình thường sinh con bệnh là <code>Aa</code>; anh/chị/em bình thường chưa chắc chắn kiểu gene (<code>1/3 AA : 2/3 Aa</code>).'
+      ],
+      formulas: [
+        { label: 'Bố mẹ dị hợp (Aa × Aa)', expr: 'Con lành (A-) = 3/4 (75%) | Con bệnh (aa) = 1/4 (25%)', note: 'Nếu biết người con đã bình thường thì P(Aa) = 2/3' }
+      ],
+      tables: [],
+      flashcards: [
+        { q: 'Bệnh phenylceton niệu (PKU) và bạch tạng tuân theo quy luật di truyền nào?', a: 'Do <strong>allele lặn nằm trên NST thường</strong> quy định (bố mẹ vai trò như nhau).' },
+        { q: 'Bố mẹ bình thường (Aa × Aa) sinh 1 con gái mắc PKU và 1 con trai bình thường. Biết chắc chắn kiểu gene của mấy người?', a: '<strong>3 người</strong> (bố Aa, mẹ Aa, con gái aa). Con trai bình thường có thể AA hoặc Aa.' }
+      ]
+    },
+    {
+      id: 'dt5',
+      title: '5. Di truyền gene ngoài nhân',
+      summary: 'Thí nghiệm Correns (hoa bốn giờ), DNA ti thể trong pháp y, bất dục đực TBC, bệnh ti thể và thay thế ti thể.',
+      exams: ['central', 'class'],
+      bullets: [
+        '<strong>Thí nghiệm Correns (NB/TH):</strong> Cây hoa bốn giờ (hoa phấn): mẹ lá xanh × bố lá trắng → 100% lá xanh; mẹ lá khảm × bố lá xanh → đời con xuất hiện cả xanh, trắng và khảm.',
+        '<strong>DNA ti thể trong pháp y &amp; tổ tiên (NB — Thi tập trung):</strong> Có nhiều bản sao trong mỗi tế bào, di truyền trực tiếp theo dòng mẹ và ít tái tổ hợp.',
+        '<strong>Ứng dụng bất dục đực tế bào chất (NB/TH):</strong> Tạo dòng mẹ bất dục không tự thụ phấn → sản xuất hạt lai mà không tốn công khử đực.',
+        '<strong>Bệnh di truyền ti thể &amp; thay thế ti thể (VD — Tại lớp):</strong> Biểu hiện bệnh không đồng nhất giữa các con do ti thể đột biến <strong>phân bố ngẫu nhiên</strong> khi phân bào. Kĩ thuật <strong>thay thế ti thể (chuyển nhân trứng)</strong> giúp phòng ngừa truyền bệnh.'
+      ],
+      formulas: [],
+      tables: [],
+      flashcards: [
+        { q: 'Vì sao DNA ti thể được dùng phổ biến trong pháp y và xác định nguồn gốc tổ tiên?', a: 'Có <strong>nhiều bản sao</strong> trong tế bào, <strong>di truyền theo dòng mẹ</strong> và ít bị tái tổ hợp.' },
+        { q: 'Vì sao các người con nhận ti thể đột biến từ cùng mẹ lại biểu hiện bệnh nặng nhẹ khác nhau?', a: 'Do ti thể đột biến <strong>phân bố ngẫu nhiên</strong> vào các tế bào con trong phân bào.' }
+      ]
+    }
+  ],
+  compareTable: {
+    caption: 'Đối chiếu trọng tâm riêng giữa 2 đề: Thi tập trung vs Tại lớp',
+    headers: ['Mạch nội dung', 'Trọng tâm — Thi tập trung', 'Trọng tâm — Tại lớp'],
+    rows: [
+      ['1. DT giới tính &amp; LK giới tính', 'Gà trống (ZZ), máu khó đông, X<sup>A</sup>X<sup>a</sup>×X<sup>A</sup>Y, xác suất con gái mù màu', 'XX/XY &amp; ZW/ZZ, gene trên Y, phân biệt X vs ngoài nhân, ruồi đực mắt trắng, con trai mù màu'],
+      ['2. Liên kết &amp; Hoán vị gene', 'Morgan, số giao tử tối đa, ưu điểm LKG, tính giao tử LK &amp; HV', 'Khái niệm LKG, tỉ lệ lai phân tích, kì đầu I xảy ra HVG, tính giao tử HV &amp; LK'],
+      ['3. Đột biến NST', 'Đảo đoạn, thể không (2n−2), cơ chế 4n, chuyển đoạn, bẫy “mọi ĐB đều có lợi”', 'Mất đoạn (lập bản đồ gene), lặp đoạn Bar, thể ba (2n+1), Turner XO, dị đa bội hữu thụ, giao tử n−1'],
+      ['4. Di truyền người', 'Có VD: phả hệ PKU (đếm người rõ KG), chọc dò dịch ối phân tích DNA', 'Down (3 NST 21), tư vấn bệnh bạch tạng, xác suất con bình thường từ Aa×Aa'],
+      ['5. Gene ngoài nhân', 'DNA ti thể pháp y/tổ tiên, lai lá khảm × lá xanh, bất dục đực TBC', 'Có VD: thay thế ti thể (chuyển nhân trứng), mức độ bệnh ti thể không đồng nhất']
+    ]
+  }
+};
+
 // Ghi chú trọng tâm rút ra trực tiếp từ file "Lưu ý GK1.docx" và "ĐỀ CƯƠNG SINH HỌC 12.docx"
 window.BIO_EXAM_TIPS = [
   'Tin tưởng kết quả tính toán của mình: tính ra bao nhiêu thì điền đáp án bấy nhiêu, không tự nghi ngờ đề "lừa".',

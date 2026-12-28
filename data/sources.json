@@ -1,11 +1,11 @@
 {
   "generatedAt": "2026-12-24",
   "curriculum": "CT GDPT 2018 — Sinh học 12 (tham chiếu SGK Kết nối tri thức & bộ chuyên đề Bài 1–26)",
-  "totalWorkspaceFiles": 107,
+  "totalWorkspaceFiles": 109,
   "statusBreakdown": {
     "reference_toc": 1,
     "ingested_ocr": 12,
-    "ingested": 27,
+    "ingested": 29,
     "ingested_partial": 1,
     "skipped_duplicate": 1,
     "skipped": 1,
@@ -13,12 +13,12 @@
     "inspected_diagram_only": 1
   },
   "questionStats": {
-    "total": 2205,
-    "mcq": 1381,
-    "tf": 405,
-    "sa": 419,
-    "withExplanation": 2136,
-    "textComplete": 2017,
+    "total": 2226,
+    "mcq": 1391,
+    "tf": 410,
+    "sa": 425,
+    "withExplanation": 2157,
+    "textComplete": 2038,
     "needsReview": 219,
     "skippedEmptyOptions": 7
   },
@@ -1092,6 +1092,26 @@
       "extractedQuestions": 0,
       "needs_review": true,
       "note": "Ảnh chụp trang sách “Lý thuyết nền tảng Sinh học 12” (~8–10 MB/ảnh). Chưa OCR hết toàn bộ 75 ảnh trong đợt này; đã đánh dấu để quét tiếp theo nhu cầu."
+    },
+    {
+      "path": "đặc tả/đặc tả thi tập trung.docx",
+      "ext": ".docx",
+      "sizeBytes": 18363,
+      "category": "exam_blueprint",
+      "status": "ingested",
+      "extractedQuestions": 12,
+      "needs_review": false,
+      "note": "Đã tích hợp ma trận đặc tả thi tập trung (5 mạch nội dung, lý thuyết & câu hỏi luyện tập) vào chuyên đề Ôn thi theo Đặc tả."
+    },
+    {
+      "path": "đặc tả/đặc tả tại lớp.docx",
+      "ext": ".docx",
+      "sizeBytes": 18315,
+      "category": "exam_blueprint",
+      "status": "ingested",
+      "extractedQuestions": 9,
+      "needs_review": false,
+      "note": "Đã tích hợp ma trận đặc tả kiểm tra tại lớp (5 mạch nội dung, lý thuyết & câu hỏi luyện tập) vào chuyên đề Ôn thi theo Đặc tả."
     }
   ]
 }

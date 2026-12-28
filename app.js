@@ -10,6 +10,7 @@
   const QUESTIONS = window.BIO_QUESTIONS || [];
   const SOURCES = window.BIO_SOURCES || { files: [], statusBreakdown: {}, questionStats: {} };
   const EXAM_TIPS = window.BIO_EXAM_TIPS || [];
+  const EXAM_SPEC = window.BIO_EXAM_SPEC || { matrix: [], lessons: [], compareTable: null };
 
   // Flatten lessons for fast lookup
   const ALL_LESSONS = [];
@@ -38,6 +39,7 @@
     doneLessons: {},       // { lessonId: true }
     fcStatus: {},          // { 'lessonId:idx': 'mastered' | 'review' }
     starred: {},           // { questionId: true }
+    examSpecDone: {},      // { matrixId: true }
     answeredTotal: 0,
     answeredCorrect: 0,
     history: []            // [{ date, title, score, maxScore, correct, total, durationSec, wrongIds }]
@@ -54,7 +56,7 @@
       const parsed = JSON.parse(raw);
       if (!isPlainObj(parsed)) return { ...defaultState };
       const safeLessonId = LESSON_MAP[parsed.activeLessonId] ? parsed.activeLessonId : defaultState.activeLessonId;
-      const safeView = ['theory', 'practice', 'formulas', 'progress'].includes(parsed.activeView) ? parsed.activeView : 'theory';
+      const safeView = ['theory', 'practice', 'exam', 'formulas', 'progress'].includes(parsed.activeView) ? parsed.activeView : 'theory';
       return {
         theme: parsed.theme === 'dark' ? 'dark' : 'light',
         activeView: safeView,
@@ -62,6 +64,7 @@
         doneLessons: isPlainObj(parsed.doneLessons) ? parsed.doneLessons : {},
         fcStatus: isPlainObj(parsed.fcStatus) ? parsed.fcStatus : {},
         starred: isPlainObj(parsed.starred) ? parsed.starred : {},
+        examSpecDone: isPlainObj(parsed.examSpecDone) ? parsed.examSpecDone : {},
         answeredTotal: Number.isFinite(Number(parsed.answeredTotal)) ? Math.max(0, Number(parsed.answeredTotal)) : 0,
         answeredCorrect: Number.isFinite(Number(parsed.answeredCorrect)) ? Math.max(0, Number(parsed.answeredCorrect)) : 0,
         history: Array.isArray(parsed.history) ? parsed.history : []
@@ -185,6 +188,7 @@
     $$('.nav-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === viewName));
     $$('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${viewName}`));
     if (viewName === 'progress') renderProgressView();
+    if (viewName === 'exam') renderExamView();
     if (viewName === 'formulas') {
       updateDnaCalc();
       updateHwCalc();
@@ -564,8 +568,10 @@
 
   function populatePracticeFilters() {
     const fTopic = $('#fTopic');
-    fTopic.innerHTML = `<option value="all">Tất cả 5 chuyên đề</option>` +
-      TOPICS.map((t) => `<option value="${t.id}">${escHtml(t.title)}</option>`).join('');
+    const hasDacta = QUESTIONS.some((q) => q.topic === 'dacta');
+    fTopic.innerHTML = `<option value="all">Tất cả chuyên đề</option>` +
+      TOPICS.map((t) => `<option value="${t.id}">${escHtml(t.title)}</option>`).join('') +
+      (hasDacta ? `<option value="dacta">Ôn thi theo Đặc tả (21 câu)</option>` : '');
     refreshLessonFilter();
 
     if (!Array.isArray(window.BIO_QUESTIONS) || QUESTIONS.length === 0) {
@@ -587,7 +593,12 @@
   function refreshLessonFilter() {
     const tid = $('#fTopic').value;
     const fLesson = $('#fLesson');
-    const lessons = tid === 'all' ? ALL_LESSONS : TOPIC_MAP[tid]?.lessons || [];
+    const lessons =
+      tid === 'all'
+        ? ALL_LESSONS
+        : tid === 'dacta'
+        ? (EXAM_SPEC.lessons || [])
+        : TOPIC_MAP[tid]?.lessons || [];
     const extras = tid === 'all' ? [{ id: 'pbc2027', title: 'Đề thi thử Chuyên Phan Bội Châu (PDF)' }] : [];
     fLesson.innerHTML = `<option value="all">Tất cả bài học</option>` +
       [...lessons, ...extras]
@@ -650,7 +661,11 @@
   $$('.preset-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
       const p = chip.dataset.preset;
-      if (p === 'free') {
+      if (p === 'dacta') {
+        const pool = QUESTIONS.filter((q) => q.topic === 'dacta');
+        if (!pool.length) return;
+        launchQuiz('Bộ ôn theo Ma trận Đặc tả (Thi tập trung & Tại lớp · 21 câu)', pool, 30);
+      } else if (p === 'free') {
         $('#fTopic').value = 'all';
         refreshLessonFilter();
         $('#fType').value = 'all';
@@ -695,7 +710,7 @@
     const cntVal = $('#fCount').value;
     if (cntVal !== 'all') pool = pool.slice(0, Number(cntVal));
     const timerMin = Number($('#fTimer').value || 0);
-    const tName = $('#fTopic').value === 'all' ? 'Tổng hợp' : TOPIC_MAP[$('#fTopic').value]?.title;
+    const tName = $('#fTopic').value === 'all' ? 'Tổng hợp' : $('#fTopic').value === 'dacta' ? 'Ôn thi theo Đặc tả' : TOPIC_MAP[$('#fTopic').value]?.title;
     launchQuiz(`Luyện tập: ${tName} (${pool.length} câu)`, pool, timerMin);
   });
 
@@ -1122,6 +1137,348 @@
   $('#btnSubmitQuiz').addEventListener('click', () => submitQuiz(false));
 
   // ==========================================================================
+  // VIEW: ÔN THI (TÁCH RIÊNG LÝ THUYẾT & BÀI TẬP THEO ĐẶC TẢ)
+  // ==========================================================================
+  let examSubTab = 'theory';      // 'theory' | 'practice'
+  let examFilter = 'all';         // 'all' | 'central' | 'class'
+  let examTypeFilter = 'all';     // 'all' | 'mcq' | 'tf' | 'sa'
+  let examAnswers = {};           // { qId: idx | {a,b,c,d} | string }
+  let examChecked = {};           // { qId: true }
+
+  const EXAM_QUESTIONS = QUESTIONS.filter((q) => q.topic === 'dacta');
+
+  function getExamFilteredQuestions() {
+    return EXAM_QUESTIONS.filter((q) => {
+      if (examTypeFilter !== 'all' && q.type !== examTypeFilter) return false;
+      if (examFilter === 'central' && !(q.tags || []).includes('thi-tap-trung')) return false;
+      if (examFilter === 'class' && !(q.tags || []).includes('tai-lop')) return false;
+      return true;
+    });
+  }
+
+  function setExamSubTab(tab) {
+    examSubTab = tab;
+    $('#examTabTheory').classList.toggle('active', tab === 'theory');
+    $('#examTabPractice').classList.toggle('active', tab === 'practice');
+    $('#examTheoryPanel').classList.toggle('hidden', tab !== 'theory');
+    $('#examPracticePanel').classList.toggle('hidden', tab !== 'practice');
+    if (tab === 'theory') renderExamTheory();
+    else renderExamPractice();
+  }
+
+  function gradeExamItem(q) {
+    const a = examAnswers[q.id];
+    if (q.type === 'mcq') {
+      const maxPts = 0.25;
+      if (typeof a !== 'number') return { status: 'unanswered', pts: 0, maxPts };
+      return a === q.answer ? { status: 'ok', pts: maxPts, maxPts } : { status: 'bad', pts: 0, maxPts };
+    }
+    if (q.type === 'tf') {
+      const maxPts = 1.0;
+      if (!a || !Object.keys(a).length) return { status: 'unanswered', pts: 0, maxPts };
+      let right = 0;
+      q.statements.forEach((s) => {
+        if (a[s.key] === s.answer) right++;
+      });
+      const pts = [0, 0.1, 0.25, 0.5, 1.0][right];
+      return { status: right === 4 ? 'ok' : right === 0 ? 'bad' : 'partial', pts, maxPts, rightCount: right };
+    }
+    const maxPts = 0.25;
+    if (typeof a !== 'string' || !a.trim()) return { status: 'unanswered', pts: 0, maxPts };
+    return checkShortAns(a, q.answer) ? { status: 'ok', pts: maxPts, maxPts } : { status: 'bad', pts: 0, maxPts };
+  }
+
+  function renderExamTheory() {
+    const matrix = EXAM_SPEC.matrix || [];
+    const doneAll = matrix.filter((m) => state.examSpecDone[m.id]).length;
+    $('#examSpecProgressText').textContent = `${doneAll} / ${matrix.length} mục đạt`;
+    $('#examSpecProgressBar').style.width = `${matrix.length ? (doneAll / matrix.length) * 100 : 0}%`;
+
+    const shownMatrix = matrix.filter((m) => examFilter === 'all' || (m.exams || []).includes(examFilter));
+    $('#examMatrixList').innerHTML = shownMatrix
+      .map((m) => {
+        const done = !!state.examSpecDone[m.id];
+        const lvlCls = m.level === 'NB' ? 'badge-blue' : m.level === 'TH' ? 'badge-teal' : 'badge-warn';
+        return `<label class="exam-matrix-item ${done ? 'done' : ''}">
+          <input type="checkbox" data-ex-mid="${m.id}" ${done ? 'checked' : ''} />
+          <div style="min-width:0;flex:1;">
+            <div class="exam-m-meta">
+              <strong>${escHtml(m.unit)}</strong>
+              <span class="badge ${lvlCls}">${escHtml(m.level)}</span>
+              ${(m.exams || []).includes('central') ? '<span class="badge">Thi tập trung</span>' : ''}
+              ${(m.exams || []).includes('class') ? '<span class="badge">Tại lớp</span>' : ''}
+            </div>
+            <div class="exam-m-req">${escHtml(m.req)}</div>
+            <div class="muted-sm" style="font-family:ui-monospace,Consolas,monospace;font-size:12px;">${escHtml(m.refs)}</div>
+          </div>
+        </label>`;
+      })
+      .join('');
+
+    $('#examMatrixList').querySelectorAll('[data-ex-mid]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) state.examSpecDone[cb.dataset.exMid] = true;
+        else delete state.examSpecDone[cb.dataset.exMid];
+        saveState();
+        renderExamTheory();
+      });
+    });
+
+    const cards = (EXAM_SPEC.lessons || []).filter((l) => examFilter === 'all' || (l.exams || []).includes(examFilter));
+    $('#examTheoryCards').innerHTML = cards
+      .map((l) => {
+        const formulasHtml = l.formulas && l.formulas.length
+          ? `<div class="formula-cards" style="margin-top:12px;">
+              ${l.formulas.map((f) => `<div class="formula-card">
+                <div class="formula-label">${safeBioHtml(f.label)}</div>
+                <div class="formula-expr">${safeBioHtml(f.expr)}</div>
+                ${f.note ? `<div class="formula-note">${safeBioHtml(f.note)}</div>` : ''}
+              </div>`).join('')}
+            </div>`
+          : '';
+        const tablesHtml = l.tables && l.tables.length
+          ? l.tables.map((tb) => `<div class="table-wrap" style="margin-top:12px;"><table class="data-table">
+              ${tb.caption ? `<caption>${escHtml(tb.caption)}</caption>` : ''}
+              <thead><tr>${tb.headers.map((h) => `<th>${safeBioHtml(h)}</th>`).join('')}</tr></thead>
+              <tbody>${tb.rows.map((r) => `<tr>${r.map((c) => `<td>${safeBioHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table></div>`).join('')
+          : '';
+        return `<article class="card">
+          <div class="exam-card-head">
+            <h2 class="card-title" style="margin:0;color:var(--primary);">${escHtml(l.title)}</h2>
+            <button type="button" class="btn btn-soft btn-sm" data-ex-practice-unit="${l.id}">Luyện mạch này →</button>
+          </div>
+          <p class="muted" style="margin-bottom:10px;">${escHtml(l.summary)}</p>
+          <ul class="bullet-list">${(l.bullets || []).map((b) => `<li>${safeBioHtml(b)}</li>`).join('')}</ul>
+          ${formulasHtml}
+          ${tablesHtml}
+        </article>`;
+      })
+      .join('');
+
+    $('#examTheoryCards').querySelectorAll('[data-ex-practice-unit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const uid = btn.dataset.exPracticeUnit;
+        const pool = EXAM_QUESTIONS.filter((q) => q.lessonId === uid);
+        if (pool.length) {
+          switchView('practice');
+          launchQuiz(`Ôn thi đặc tả: ${btn.closest('article').querySelector('h2').textContent}`, pool, 0);
+        }
+      });
+    });
+
+    const ct = EXAM_SPEC.compareTable;
+    $('#examCompareWrap').innerHTML = ct
+      ? `<div class="table-wrap"><table class="data-table">
+          <caption>${escHtml(ct.caption)}</caption>
+          <thead><tr>${ct.headers.map((h) => `<th>${safeBioHtml(h)}</th>`).join('')}</tr></thead>
+          <tbody>${ct.rows.map((r) => `<tr>${r.map((c) => `<td>${safeBioHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>`
+      : '';
+  }
+
+  function updateExamScoreLabel() {
+    const shown = getExamFilteredQuestions();
+    const checked = shown.filter((q) => examChecked[q.id]);
+    const ok = checked.filter((q) => gradeExamItem(q).status === 'ok').length;
+    $('#examQuizScoreLabel').textContent = `Hiển thị ${shown.length} câu · Đúng trọn vẹn ${ok}/${checked.length}`;
+  }
+
+  function renderExamPractice() {
+    const list = getExamFilteredQuestions();
+    updateExamScoreLabel();
+    const box = $('#examQuizList');
+    if (!list.length) {
+      box.innerHTML = `<div class="card empty-state">Không có câu hỏi nào khớp bộ lọc đề/dạng đang chọn.</div>`;
+      return;
+    }
+    box.innerHTML = list
+      .map((q, idx) => {
+        const revealed = !!examChecked[q.id];
+        const g = revealed ? gradeExamItem(q) : null;
+        const stateCls = g ? `state-${g.status}` : '';
+        const isStar = !!state.starred[q.id];
+        const typeLabel = q.type === 'mcq' ? 'P.I · MCQ' : q.type === 'tf' ? 'P.II · Đúng/Sai' : 'P.III · Trả lời ngắn';
+        const diffLabel = q.difficulty === 'remember' ? 'NB' : q.difficulty === 'understand' ? 'TH' : 'VD';
+        const examBadges = [
+          (q.tags || []).includes('thi-tap-trung') ? '<span class="badge">Thi tập trung</span>' : '',
+          (q.tags || []).includes('tai-lop') ? '<span class="badge">Tại lớp</span>' : ''
+        ].join('');
+
+        let bodyHtml = '';
+        if (q.type === 'mcq') {
+          const chosen = examAnswers[q.id];
+          bodyHtml = `<div class="mcq-options">
+            ${q.options.map((opt, oi) => {
+              let cls = '';
+              if (revealed) {
+                if (oi === q.answer) cls = 'correct';
+                else if (oi === chosen) cls = 'wrong';
+              } else if (oi === chosen) cls = 'selected';
+              return `<button class="opt-btn ${cls}" type="button" data-eq="${q.id}" data-eopt="${oi}">
+                <span class="opt-letter">${['A', 'B', 'C', 'D'][oi]}</span>
+                <span>${safeBioHtml(opt)}</span>
+              </button>`;
+            }).join('')}
+          </div>`;
+        } else if (q.type === 'tf') {
+          const map = examAnswers[q.id] || {};
+          bodyHtml = `<div class="tf-list">
+            ${q.statements.map((s) => {
+              const val = map[s.key];
+              const rowCls = revealed ? (val === s.answer ? 'ok' : 'bad') : '';
+              const tag = revealed ? `<span class="badge ${val === s.answer ? 'badge-ok' : 'badge-bad'}">Đ/A: ${s.answer ? 'Đúng' : 'Sai'}</span>` : '';
+              return `<div class="tf-row ${rowCls}">
+                <div><strong>${s.key})</strong> ${safeBioHtml(s.text)} ${tag}</div>
+                <div class="tf-btns">
+                  <button type="button" class="tf-choice ${val === true ? 'selected' : ''}" data-etfq="${q.id}" data-etfk="${s.key}" data-etfv="1">Đúng</button>
+                  <button type="button" class="tf-choice ${val === false ? 'selected' : ''}" data-etfq="${q.id}" data-etfk="${s.key}" data-etfv="0">Sai</button>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>`;
+        } else {
+          const curVal = examAnswers[q.id] || '';
+          bodyHtml = `<div class="sa-wrap">
+            <input type="text" class="input-text sa-input" placeholder="Nhập đáp án số…" data-esaq="${q.id}" value="${escHtml(curVal)}" />
+            ${revealed ? `<span class="badge ${g.status === 'ok' ? 'badge-ok' : 'badge-bad'}">Đáp án đúng: ${escHtml(q.answer)}</span>` : '<span class="muted-sm">Chỉ nhập số (vd: <code>25</code> hoặc <code>15</code>)</span>'}
+          </div>`;
+        }
+
+        const expHtml = revealed
+          ? `<div class="q-exp">
+              <strong class="exp-title">
+                ${g.status === 'ok' ? '✓ Chính xác!' : g.status === 'partial' ? `◐ Đúng ${g.rightCount}/4 ý (+${g.pts}đ)` : g.status === 'bad' ? '✗ Chưa chính xác' : '○ Chưa trả lời'}
+                — Giải thích
+              </strong>
+              <div>${safeBioHtml(q.explanation)}</div>
+            </div>`
+          : '';
+
+        return `<div class="q-card ${stateCls}">
+          <div class="q-head">
+            <div class="q-badges">
+              <span class="q-num">Câu ${idx + 1}</span>
+              <span class="badge badge-teal">${typeLabel}</span>
+              <span class="badge badge-blue">${diffLabel}</span>
+              ${examBadges}
+            </div>
+            <button type="button" class="star-btn ${isStar ? 'active' : ''}" data-estar="${q.id}" title="Gắn sao lưu câu hỏi">${isStar ? '★' : '☆'}</button>
+          </div>
+          <div class="q-prompt">${safeBioHtml(q.prompt)}</div>
+          ${bodyHtml}
+          <div class="q-foot">
+            <span class="q-src">${escHtml(q.lessonTitle)}</span>
+            <button type="button" class="btn btn-soft btn-sm" data-echk="${q.id}">${revealed ? 'Đã kiểm tra' : 'Kiểm tra câu này'}</button>
+          </div>
+          ${expHtml}
+        </div>`;
+      })
+      .join('');
+
+    box.querySelectorAll('[data-eq]').forEach((b) =>
+      b.addEventListener('click', () => {
+        examAnswers[b.dataset.eq] = Number(b.dataset.eopt);
+        examChecked[b.dataset.eq] = false;
+        renderExamPractice();
+      })
+    );
+    box.querySelectorAll('[data-etfq]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const id = b.dataset.etfq;
+        examAnswers[id] = { ...(examAnswers[id] || {}), [b.dataset.etfk]: b.dataset.etfv === '1' };
+        examChecked[id] = false;
+        renderExamPractice();
+      })
+    );
+    box.querySelectorAll('[data-esaq]').forEach((inp) =>
+      inp.addEventListener('input', () => {
+        examAnswers[inp.dataset.esaq] = inp.value;
+        examChecked[inp.dataset.esaq] = false;
+      })
+    );
+    box.querySelectorAll('[data-echk]').forEach((b) =>
+      b.addEventListener('click', () => {
+        examChecked[b.dataset.echk] = true;
+        renderExamPractice();
+      })
+    );
+    box.querySelectorAll('[data-estar]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const id = b.dataset.estar;
+        if (state.starred[id]) delete state.starred[id];
+        else state.starred[id] = true;
+        saveState();
+        b.classList.toggle('active', !!state.starred[id]);
+        b.textContent = state.starred[id] ? '★' : '☆';
+      })
+    );
+  }
+
+  function renderExamView() {
+    $('#examTabPractice').textContent = `Bài tập theo đặc tả (${EXAM_QUESTIONS.length} câu)`;
+    setExamSubTab(examSubTab);
+  }
+
+  $('#examTabTheory').addEventListener('click', () => setExamSubTab('theory'));
+  $('#examTabPractice').addEventListener('click', () => setExamSubTab('practice'));
+  $('#btnGoExamPractice').addEventListener('click', () => {
+    setExamSubTab('practice');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  $$('.exam-pill').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      examFilter = btn.dataset.examFilter;
+      $$('.exam-pill').forEach((b) => b.classList.toggle('active', b === btn));
+      $('#examQuizSummary').classList.add('hidden');
+      if (examSubTab === 'theory') renderExamTheory();
+      else renderExamPractice();
+    })
+  );
+
+  $$('.exam-qf-btn').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      examTypeFilter = btn.dataset.eqf;
+      $$('.exam-qf-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      renderExamPractice();
+    })
+  );
+
+  $('#btnExamGradeAll').addEventListener('click', () => {
+    const shown = getExamFilteredQuestions();
+    let pts = 0, maxPts = 0, ok = 0;
+    shown.forEach((q) => {
+      examChecked[q.id] = true;
+      const g = gradeExamItem(q);
+      pts += g.pts;
+      maxPts += g.maxPts;
+      if (g.status === 'ok') ok++;
+    });
+    const score10 = maxPts > 0 ? (pts / maxPts) * 10 : 0;
+    const sum = $('#examQuizSummary');
+    sum.classList.remove('hidden');
+    sum.innerHTML = `<div class="result-top">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div class="score-circle"><strong>${score10.toFixed(2)}</strong><span>/ 10 điểm</span></div>
+        <div>
+          <h2 style="margin:0;font-size:18px;">Kết quả bài tập theo đặc tả</h2>
+          <p class="muted">Đúng trọn vẹn <strong>${ok}/${shown.length}</strong> câu · Điểm thô: <strong>${pts.toFixed(2)}/${maxPts.toFixed(2)}</strong> (thang điểm TN THPT 2025+).</p>
+        </div>
+      </div>
+    </div>`;
+    renderExamPractice();
+    sum.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  $('#btnExamResetQuiz').addEventListener('click', () => {
+    examAnswers = {};
+    examChecked = {};
+    $('#examQuizSummary').classList.add('hidden');
+    renderExamPractice();
+  });
+
+  // ==========================================================================
   // VIEW 3: FORMULAS & LIVE CALCULATORS
   // ==========================================================================
   function updateDnaCalc() {
@@ -1330,6 +1687,7 @@
     saveState();
     renderTopicTree();
     renderLessonDetail();
+    renderExamView();
     renderProgressView();
     updateMatchCount();
   });
@@ -1340,6 +1698,7 @@
   renderLessonDetail();
   populatePracticeFilters();
   updateMatchCount();
+  renderExamView();
   updateDnaCalc();
   updateHwCalc();
   renderFormulaSheet();
