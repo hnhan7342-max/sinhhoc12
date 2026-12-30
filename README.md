@@ -16,7 +16,7 @@ Website học tập và luyện thi **Sinh học 12** (ôn thi Tốt nghiệp TH
 - **Luyện tập & Thi thử (2.226 câu hỏi):**
   - Gồm `1.391` câu trắc nghiệm 4 lựa chọn, `410` câu Đúng/Sai (4 ý) và `425` câu Trả lời ngắn (`96,9%` có lời giải chi tiết).
   - Lọc theo Chuyên đề, Bài học, Dạng câu hỏi, Mức độ (`Nhận biết` / `Thông hiểu` / `Vận dụng`), câu gắn sao (`★`) và câu OCR cần rà soát (`needs_review`).
-  - Hỗ trợ kiểm tra từng câu, đồng hồ đếm ngược tùy chọn, chấm điểm chuẩn thi TN THPT 2025+ (quy đổi thang 10) và nút **Làm lại câu sai**.
+  - Hỗ trợ kiểm tra từng câu, đồng hồ đếm ngược tùy chọn, chấm điểm chuẩn thi TN THPT 2025+ (quy đổi thang 10), nút **Làm lại câu sai**, và **Xuất & tải trực tiếp file `.pdf` khổ A4 về máy** (chỉ đề, kèm bảng đáp án hoặc kèm lời giải chi tiết — đóng gói sẵn `html2canvas` + `jsPDF` trong `vendor/`, chạy 100% offline, không mở hộp thoại in).
 - **Công thức & Máy tính nhanh:** Tính tự động các chỉ số **DNA / Đột biến điểm** (`N`, `L`, `C`, `H`, `A/T/G/C`, phosphodiester, `aa`, sau `k` lần tái bản) và **Hardy–Weinberg / Tự thụ phấn**.
 - **Tiến độ & Nguồn tài liệu:** Lưu tiến độ bài học, câu gắn sao và lịch sử làm bài trong `localStorage`; bảng tra cứu minh bạch trạng thái các tài liệu nguồn (`data/sources.json`).
 - **Giao diện:** Tông xanh lục – xanh ngọc dịu mắt, hỗ trợ **Sáng / Tối**, hiển thị tốt trên cả máy tính và điện thoại.
@@ -30,6 +30,7 @@ Website học tập và luyện thi **Sinh học 12** (ôn thi Tốt nghiệp TH
 ├── app.js                       # Logic học tập, thi thử, chấm điểm, máy tính, localStorage
 ├── .gitignore                   # Chặn tải tài liệu gốc riêng tư & file tạm lên mạng
 ├── README.md                    # Tài liệu hướng dẫn này
+├── vendor/                      # Thư viện xuất PDF offline (html2canvas + jsPDF)
 └── data/
     ├── topics.js                # Lý thuyết, công thức, bảng so sánh, flashcard & lưu ý GK1
     ├── questions.js             # Ngân hàng 2.226 câu hỏi (MCQ, Đúng/Sai, Trả lời ngắn)

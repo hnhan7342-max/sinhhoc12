@@ -292,7 +292,10 @@
 
           <div class="filter-footer">
             <div id="matchCountText" class="match-count">Phù hợp: <strong>0</strong> câu hỏi</div>
-            <button id="btnStartQuiz" class="btn btn-primary btn-lg">Bắt đầu làm bài</button>
+            <div class="filter-footer-actions">
+              <button id="btnExportFilterPdf" type="button" class="btn btn-soft btn-lg">Xuất PDF đề lọc</button>
+              <button id="btnStartQuiz" class="btn btn-primary btn-lg">Bắt đầu làm bài</button>
+            </div>
           </div>
         </div>
       </div>
@@ -309,6 +312,7 @@
           </div>
           <div class="quiz-top-right">
             <div id="timerDisplay" class="timer-pill hidden">50:00</div>
+            <button id="btnExportQuizPdf" type="button" class="btn btn-soft btn-sm">Xuất PDF</button>
             <button id="btnSubmitQuiz" class="btn btn-primary btn-sm">Nộp bài &amp; Chấm điểm</button>
           </div>
         </div>
@@ -544,10 +548,71 @@
     </div>
   </footer>
 
+  <!-- PDF Export Modal -->
+  <div id="pdfExportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-card card">
+      <div class="modal-head">
+        <div>
+          <h2 id="pdfModalTitle" class="card-title" style="margin:0;">Xuất &amp; tải file PDF (.pdf) về máy</h2>
+          <p id="pdfModalCount" class="muted-sm" style="margin:3px 0 0;">0 câu hỏi</p>
+        </div>
+        <button id="btnClosePdfModal" type="button" class="clear-x" aria-label="Đóng">×</button>
+      </div>
+
+      <div class="modal-body">
+        <label class="field">
+          <span>Tiêu đề đề thi</span>
+          <input id="pdfTitle" type="text" class="input-text" value="Đề luyện tập Sinh học 12" />
+        </label>
+        <label class="field">
+          <span>Tên file tải về</span>
+          <input id="pdfFileName" type="text" class="input-text" value="de-luyen-tap-sinh-hoc-12.pdf" placeholder="de-sinh-hoc-12.pdf" />
+        </label>
+        <label class="field">
+          <span>Thời gian làm bài ghi trên đề</span>
+          <input id="pdfDuration" type="text" class="input-text" value="50 phút" placeholder="VD: 45 phút, 50 phút..." />
+        </label>
+
+        <div class="field">
+          <span>Nội dung xuất</span>
+          <div class="pdf-radio-group">
+            <label class="check-label"><input type="radio" name="pdfMode" value="questions" checked /><span>Chỉ đề bài (để tự làm hoặc in phát)</span></label>
+            <label class="check-label"><input type="radio" name="pdfMode" value="answers" /><span>Đề bài + Bảng đáp án ở trang cuối</span></label>
+            <label class="check-label"><input type="radio" name="pdfMode" value="full" /><span>Đề bài + Đáp án &amp; Lời giải chi tiết ở cuối</span></label>
+          </div>
+        </div>
+
+        <div class="pdf-checks">
+          <label class="check-label"><input id="pdfIncludeHeader" type="checkbox" checked /><span>Kèm dòng Họ tên – Lớp – Điểm ở đầu đề</span></label>
+          <label class="check-label"><input id="pdfIncludeMeta" type="checkbox" /><span>Hiện mức độ &amp; nguồn câu hỏi</span></label>
+        </div>
+
+        <div class="pdf-tip">
+          File <strong>.pdf</strong> chuẩn khổ <strong>A4</strong> sẽ được tạo trực tiếp và <strong>tải thẳng về thư mục Downloads</strong> của máy (không mở hộp thoại in). Đầy đủ dấu tiếng Việt, chỉ số trên/dưới (<code>sub/sup</code>), bảng số liệu — hoạt động 100% offline.
+        </div>
+        <div id="pdfStatusBox" class="pdf-status hidden" aria-live="polite">
+          <div id="pdfStatusText">Đang chuẩn bị trang PDF…</div>
+          <div class="progress-track"><div id="pdfProgressBar" class="progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button id="btnCancelPdf" type="button" class="btn btn-soft btn-sm">Hủy</button>
+        <button id="btnConfirmPdf" type="button" class="btn btn-primary">⬇ Tải file PDF về máy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated A4 Print Area (hidden on screen, shown only in @media print) -->
+  <div id="printArea" class="print-area" aria-hidden="true"></div>
+
   <!-- Data scripts (zero-CORS, relative paths work on file://, GitHub Pages & Vercel) -->
   <script src="./data/topics.js" onerror="window.__BIO_MARK_FAIL('./data/topics.js')"></script>
   <script src="./data/questions.js" onerror="window.__BIO_MARK_FAIL('./data/questions.js')"></script>
   <script src="./data/sources.js" onerror="window.__BIO_MARK_FAIL('./data/sources.js')"></script>
+  <!-- Offline PDF generator libraries (local, zero external CDN needed) -->
+  <script src="./vendor/html2canvas.min.js" onerror="window.__BIO_MARK_FAIL('./vendor/html2canvas.min.js')"></script>
+  <script src="./vendor/jspdf.umd.min.js" onerror="window.__BIO_MARK_FAIL('./vendor/jspdf.umd.min.js')"></script>
   <script src="./app.js" onerror="window.__BIO_MARK_FAIL('./app.js')"></script>
 
   <!-- Loader & Fallback Guard (prevents stuck "Đang tải..." on Android content:// or missing assets) -->

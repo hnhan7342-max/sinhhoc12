@@ -631,10 +631,17 @@
     const matches = getFilteredQuestions();
     $('#matchCountText').innerHTML = `Phù hợp: <strong>${matches.length.toLocaleString('vi-VN')}</strong> câu hỏi`;
     $('#btnStartQuiz').disabled = matches.length === 0;
+    const pdfBtn = $('#btnExportFilterPdf');
+    if (pdfBtn) {
+      pdfBtn.disabled = matches.length === 0;
+      const cntVal = $('#fCount').value;
+      const planned = cntVal === 'all' ? matches.length : Math.min(matches.length, Number(cntVal));
+      pdfBtn.textContent = planned > 0 ? `Xuất PDF (${planned} câu)` : 'Xuất PDF đề lọc';
+    }
     $('#starredCountChip').textContent = Object.keys(state.starred).length;
   }
 
-  ['#fTopic', '#fLesson', '#fType', '#fDiff', '#fExcludeImg', '#fOnlyStarred', '#fOnlyReview'].forEach((sel) => {
+  ['#fTopic', '#fLesson', '#fType', '#fDiff', '#fCount', '#fExcludeImg', '#fOnlyStarred', '#fOnlyReview'].forEach((sel) => {
     $(sel).addEventListener('change', () => {
       if (sel === '#fTopic') refreshLessonFilter();
       updateMatchCount();
@@ -1135,6 +1142,376 @@
   }
 
   $('#btnSubmitQuiz').addEventListener('click', () => submitQuiz(false));
+
+  // ---------- Direct .PDF File Download (offline: html2canvas + jsPDF) ----------
+  let pdfExportPool = [];
+  let isExportingPdf = false;
+
+  function slugifyPdfName(title) {
+    const clean = String(title || 'de-sinh-hoc-12')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 64);
+    return (clean || 'de-sinh-hoc-12') + '.pdf';
+  }
+
+  function openPdfModal(defaultTitle, defaultDuration, qList) {
+    if (!qList || !qList.length) {
+      alert('Không có câu hỏi nào để xuất PDF.');
+      return;
+    }
+    pdfExportPool = qList;
+    const t = defaultTitle || 'Đề luyện tập Sinh học 12';
+    $('#pdfTitle').value = t;
+    $('#pdfFileName').value = slugifyPdfName(t);
+    $('#pdfDuration').value = defaultDuration || '50 phút';
+    const nMcq = qList.filter((q) => q.type === 'mcq').length;
+    const nTf = qList.filter((q) => q.type === 'tf').length;
+    const nSa = qList.filter((q) => q.type === 'sa').length;
+    $('#pdfModalCount').textContent = `${qList.length} câu (${nMcq} TN · ${nTf} Đ/S · ${nSa} TLN)${qList.length > 80 ? ' — lưu ý số trang lớn, quá trình tạo file sẽ lâu hơn' : ''}`;
+    $('#pdfStatusBox').classList.add('hidden');
+    $('#pdfProgressBar').style.width = '0%';
+    $('#btnConfirmPdf').disabled = false;
+    $('#btnConfirmPdf').textContent = '⬇ Tải file PDF về máy';
+    $('#pdfExportModal').classList.remove('hidden');
+    $('#pdfTitle').focus();
+  }
+
+  function closePdfModal() {
+    if (isExportingPdf) return;
+    $('#pdfExportModal').classList.add('hidden');
+  }
+
+  function buildPdfBlocks(qList, opts) {
+    const mcq = qList.filter((q) => q.type === 'mcq');
+    const tf = qList.filter((q) => q.type === 'tf');
+    const sa = qList.filter((q) => q.type === 'sa');
+    const showAns = opts.mode === 'answers' || opts.mode === 'full';
+    const showFull = opts.mode === 'full';
+    const diffName = (d) => (d === 'remember' ? 'Nhận biết' : d === 'understand' ? 'Thông hiểu' : 'Vận dụng');
+    const metaHtml = (q) =>
+      opts.includeMeta
+        ? ` <span class="pr-meta">[${diffName(q.difficulty)} · ${escHtml(q.lessonTitle || q.topic)}]</span>`
+        : '';
+
+    const blocks = []; // { html, isHeading?, pageBreakBefore? }
+    blocks.push({
+      html: `<div class="pr-header">
+        <div class="pr-header-top">
+          <div>
+            <div class="pr-brand">SINH HỌC 12 HUB · CT GDPT 2018</div>
+            <div class="pr-sub">Ôn thi Tốt nghiệp THPT &amp; Đánh giá năng lực</div>
+          </div>
+          <div class="pr-right">
+            <h1 class="pr-title">${escHtml(opts.title)}</h1>
+            <div class="pr-sub">Thời gian làm bài: <strong>${escHtml(opts.duration || 'Không giới hạn')}</strong> · Tổng số: <strong>${qList.length} câu</strong></div>
+          </div>
+        </div>
+        ${
+          opts.includeHeader
+            ? `<div class="pr-student">
+                <span>Họ và tên: ………………………………………………</span>
+                <span>Lớp: …………………</span>
+                <span>Điểm: …………</span>
+              </div>`
+            : ''
+        }
+      </div>`
+    });
+
+    if (mcq.length) {
+      blocks.push({
+        isHeading: true,
+        html: `<h2 class="pr-section">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (${mcq.length} câu)</h2>`
+      });
+      mcq.forEach((q, i) => {
+        const shortOpts = q.options.every((o) => stripTags(o).length <= 34);
+        blocks.push({
+          html: `<div class="pr-q">
+            <div class="pr-q-stem"><strong>Câu ${i + 1}.</strong> ${safeBioHtml(q.prompt)}${metaHtml(q)}</div>
+            ${q.tables ? `<div class="pr-tables">${renderTablesHtml(q.tables)}</div>` : ''}
+            <div class="pr-opts ${shortOpts ? 'cols-2' : 'cols-1'}">
+              ${q.options.map((o, oi) => `<div><strong>${['A', 'B', 'C', 'D'][oi]}.</strong> ${safeBioHtml(o)}</div>`).join('')}
+            </div>
+          </div>`
+        });
+      });
+    }
+
+    if (tf.length) {
+      blocks.push({
+        isHeading: true,
+        html: `<h2 class="pr-section">PHẦN II. Câu trắc nghiệm đúng sai (${tf.length} câu)</h2>
+          <p class="pr-note">Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn Đúng (Đ) hoặc Sai (S).</p>`
+      });
+      tf.forEach((q, i) => {
+        blocks.push({
+          html: `<div class="pr-q">
+            <div class="pr-q-stem"><strong>Câu ${i + 1}.</strong> ${safeBioHtml(q.prompt)}${metaHtml(q)}</div>
+            ${q.tables ? `<div class="pr-tables">${renderTablesHtml(q.tables)}</div>` : ''}
+            <table class="pr-tf-table">
+              <thead><tr><th style="width:36px;text-align:center;">Ý</th><th>Nội dung phát biểu</th><th style="width:82px;text-align:center;">Đ / S</th></tr></thead>
+              <tbody>
+                ${q.statements
+                  .map((s) => `<tr><td style="text-align:center;"><strong>${s.key})</strong></td><td>${safeBioHtml(s.text)}</td><td style="text-align:center;">☐ Đ &nbsp; ☐ S</td></tr>`)
+                  .join('')}
+              </tbody>
+            </table>
+          </div>`
+        });
+      });
+    }
+
+    if (sa.length) {
+      blocks.push({
+        isHeading: true,
+        html: `<h2 class="pr-section">PHẦN III. Câu trắc nghiệm trả lời ngắn (${sa.length} câu)</h2>`
+      });
+      sa.forEach((q, i) => {
+        blocks.push({
+          html: `<div class="pr-q">
+            <div class="pr-q-stem"><strong>Câu ${i + 1}.</strong> ${safeBioHtml(q.prompt)}${metaHtml(q)}</div>
+            ${q.tables ? `<div class="pr-tables">${renderTablesHtml(q.tables)}</div>` : ''}
+            <div class="pr-sa-line">Đáp án: _________________________</div>
+          </div>`
+        });
+      });
+    }
+
+    if (showAns) {
+      blocks.push({
+        pageBreakBefore: true,
+        isHeading: true,
+        html: `<h1 class="pr-ans-title">BẢNG ĐÁP ÁN${showFull ? ' &amp; HƯỚNG DẪN GIẢI CHI TIẾT' : ''}</h1>
+          <div class="pr-sub" style="text-align:center;margin-bottom:10px;">${escHtml(opts.title)}</div>`
+      });
+
+      if (mcq.length) {
+        blocks.push({
+          html: `<h3 class="pr-sub-h">Phần I — Trắc nghiệm 4 lựa chọn</h3>
+            <div class="pr-ans-grid">${mcq.map((q, i) => `<div class="pr-ans-cell"><strong>${i + 1}</strong><span>${['A', 'B', 'C', 'D'][q.answer]}</span></div>`).join('')}</div>`
+        });
+      }
+      if (tf.length) {
+        blocks.push({
+          html: `<h3 class="pr-sub-h">Phần II — Trắc nghiệm Đúng / Sai</h3>
+            <table class="pr-key-table"><thead><tr><th>Câu</th><th>a)</th><th>b)</th><th>c)</th><th>d)</th></tr></thead><tbody>
+              ${tf.map((q, i) => `<tr><td><strong>Câu ${i + 1}</strong></td>${q.statements.map((s) => `<td>${s.answer ? 'Đ' : 'S'}</td>`).join('')}</tr>`).join('')}
+            </tbody></table>`
+        });
+      }
+      if (sa.length) {
+        blocks.push({
+          html: `<h3 class="pr-sub-h">Phần III — Trắc nghiệm Trả lời ngắn</h3>
+            <div class="pr-ans-grid">${sa.map((q, i) => `<div class="pr-ans-cell pr-ans-wide"><strong>Câu ${i + 1}</strong><span>${escHtml(q.answer)}</span></div>`).join('')}</div>`
+        });
+      }
+
+      if (showFull) {
+        const pushExp = (arr, labelPrefix, fmtAns) => {
+          if (!arr.length) return;
+          blocks.push({ isHeading: true, html: `<h3 class="pr-sub-h">Lời giải chi tiết — ${labelPrefix}</h3>` });
+          arr.forEach((q, i) => {
+            blocks.push({
+              html: `<div class="pr-exp-item"><strong>Câu ${i + 1} (Đ/A: ${fmtAns(q)}):</strong> ${q.explanation ? safeBioHtml(q.explanation) : '<em>Chưa có lời giải chi tiết trong tệp gốc.</em>'}</div>`
+            });
+          });
+        };
+        pushExp(mcq, 'Phần I', (q) => ['A', 'B', 'C', 'D'][q.answer]);
+        pushExp(tf, 'Phần II', (q) => q.statements.map((s) => `${s.key}:${s.answer ? 'Đ' : 'S'}`).join(' · '));
+        pushExp(sa, 'Phần III', (q) => escHtml(q.answer));
+      }
+    }
+
+    return blocks;
+  }
+
+  function createPdfPageEl(pageNum) {
+    const page = document.createElement('div');
+    page.className = 'pdf-page';
+    const body = document.createElement('div');
+    body.className = 'pdf-page-body';
+    const foot = document.createElement('div');
+    foot.className = 'pdf-page-footer';
+    foot.innerHTML = `<span>Sinh Học 12 Hub · CT GDPT 2018</span><span class="pdf-pg-num">Trang ${pageNum}</span>`;
+    page.appendChild(body);
+    page.appendChild(foot);
+    return { page, body, foot };
+  }
+
+  async function downloadPdfFile() {
+    if (isExportingPdf || !pdfExportPool.length) return;
+
+    if (typeof window.html2canvas !== 'function' || !window.jspdf || !window.jspdf.jsPDF) {
+      alert('Không tải được thư viện tạo PDF offline (./vendor/html2canvas.min.js hoặc ./vendor/jspdf.umd.min.js). Hãy kiểm tra lại thư mục vendor/ hoặc dùng bản sinh-hoc-12-standalone.html.');
+      return;
+    }
+
+    const modeEl = document.querySelector('input[name="pdfMode"]:checked');
+    const title = $('#pdfTitle').value.trim() || 'Đề luyện tập Sinh học 12';
+    let fileName = $('#pdfFileName').value.trim() || slugifyPdfName(title);
+    fileName = fileName.replace(/[\\/:*?"<>|]/g, '-');
+    if (!/\.pdf$/i.test(fileName)) fileName += '.pdf';
+
+    const opts = {
+      title,
+      duration: $('#pdfDuration').value.trim() || 'Không giới hạn',
+      mode: modeEl ? modeEl.value : 'questions',
+      includeHeader: $('#pdfIncludeHeader').checked,
+      includeMeta: $('#pdfIncludeMeta').checked
+    };
+
+    isExportingPdf = true;
+    const btn = $('#btnConfirmPdf');
+    const statusBox = $('#pdfStatusBox');
+    const statusText = $('#pdfStatusText');
+    const progBar = $('#pdfProgressBar');
+    btn.disabled = true;
+    btn.textContent = 'Đang tạo file PDF…';
+    statusBox.classList.remove('hidden');
+    statusText.textContent = 'Đang dàn trang A4…';
+    progBar.style.width = '5%';
+
+    // Create offscreen staging container with fixed A4 width (794px @ 96dpi)
+    const stage = document.createElement('div');
+    stage.className = 'pdf-stage';
+    document.body.appendChild(stage);
+
+    try {
+      const blocks = buildPdfBlocks(pdfExportPool, opts);
+      const maxBodyHeight = 1018; // 1123px A4 height - 44px top - 61px bottom/footer
+      const pages = [];
+      let cur = createPdfPageEl(1);
+      stage.appendChild(cur.page);
+      pages.push(cur);
+
+      // Build DOM wrappers so heading stays glued with next block if it overflows
+      const blockNodes = blocks.map((b) => {
+        const el = document.createElement('div');
+        el.innerHTML = b.html;
+        el.dataset.isHeading = b.isHeading ? '1' : '0';
+        el.dataset.pageBreak = b.pageBreakBefore ? '1' : '0';
+        return el;
+      });
+
+      for (let i = 0; i < blockNodes.length; i++) {
+        const node = blockNodes[i];
+        const forceBreak = node.dataset.pageBreak === '1';
+
+        if (forceBreak && cur.body.children.length > 0) {
+          cur = createPdfPageEl(pages.length + 1);
+          stage.appendChild(cur.page);
+          pages.push(cur);
+        }
+
+        cur.body.appendChild(node);
+
+        if (cur.body.scrollHeight > maxBodyHeight && cur.body.children.length > 1) {
+          cur.body.removeChild(node);
+          // If the previous child was a section heading, pull it onto the new page too (avoid orphan heading)
+          const prevEl = cur.body.lastElementChild;
+          const movePrev = prevEl && prevEl.dataset.isHeading === '1' && cur.body.children.length > 1;
+          if (movePrev) cur.body.removeChild(prevEl);
+
+          cur = createPdfPageEl(pages.length + 1);
+          stage.appendChild(cur.page);
+          pages.push(cur);
+          if (movePrev) cur.body.appendChild(prevEl);
+          cur.body.appendChild(node);
+        }
+      }
+
+      // Stamp total page counts in footers
+      const totalPages = pages.length;
+      pages.forEach((p, idx) => {
+        p.foot.querySelector('.pdf-pg-num').textContent = `Trang ${idx + 1} / ${totalPages}`;
+      });
+
+      // Render each page with html2canvas -> jsPDF
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+
+      for (let i = 0; i < totalPages; i++) {
+        statusText.textContent = `Đang tạo PDF… trang ${i + 1} / ${totalPages}`;
+        progBar.style.width = `${Math.round(((i + 0.5) / totalPages) * 100)}%`;
+        await new Promise((r) => setTimeout(r, 16));
+
+        const canvas = await window.html2canvas(pages[i].page, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          logging: false,
+          width: 794,
+          height: 1123,
+          windowWidth: 794
+        });
+        const imgData = canvas.toDataURL('image/jpeg', 0.92);
+        if (i > 0) doc.addPage('a4', 'portrait');
+        doc.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+      }
+
+      statusText.textContent = `Hoàn tất! Đang tải "${fileName}"…`;
+      progBar.style.width = '100%';
+      doc.save(fileName);
+
+      await new Promise((r) => setTimeout(r, 350));
+      isExportingPdf = false;
+      closePdfModal();
+    } catch (err) {
+      console.error('Lỗi xuất PDF:', err);
+      statusText.textContent = 'Có lỗi khi tạo file PDF: ' + (err?.message || err);
+      btn.disabled = false;
+      btn.textContent = 'Thử tải lại PDF';
+      isExportingPdf = false;
+    } finally {
+      if (stage.parentNode) stage.parentNode.removeChild(stage);
+      if (!isExportingPdf) {
+        btn.disabled = false;
+        btn.textContent = '⬇ Tải file PDF về máy';
+      }
+    }
+  }
+
+  $('#pdfTitle').addEventListener('input', () => {
+    $('#pdfFileName').value = slugifyPdfName($('#pdfTitle').value);
+  });
+
+  $('#btnExportFilterPdf').addEventListener('click', () => {
+    let pool = getFilteredQuestions();
+    if (!pool.length) return;
+    if ($('#fShuffle').checked) pool = shuffleArr(pool);
+    const cntVal = $('#fCount').value;
+    if (cntVal !== 'all') pool = pool.slice(0, Number(cntVal));
+    const tName =
+      $('#fTopic').value === 'all'
+        ? 'Tổng hợp'
+        : $('#fTopic').value === 'dacta'
+        ? 'Ôn thi theo Đặc tả'
+        : TOPIC_MAP[$('#fTopic').value]?.title;
+    const timerMin = Number($('#fTimer').value || 0);
+    openPdfModal(`Đề luyện tập Sinh học 12 — ${tName}`, timerMin > 0 ? `${timerMin} phút` : 'Không giới hạn', pool);
+  });
+
+  $('#btnExportQuizPdf').addEventListener('click', () => {
+    if (!activeQuiz || !activeQuiz.questions.length) return;
+    const min = activeQuiz.remainingSec > 0 ? `${Math.ceil(activeQuiz.remainingSec / 60)} phút` : 'Theo đề';
+    openPdfModal(activeQuiz.title, min, activeQuiz.questions);
+  });
+
+  $('#btnClosePdfModal').addEventListener('click', closePdfModal);
+  $('#btnCancelPdf').addEventListener('click', closePdfModal);
+  $('#btnConfirmPdf').addEventListener('click', downloadPdfFile);
+  $('#pdfExportModal').addEventListener('click', (e) => {
+    if (e.target.id === 'pdfExportModal') closePdfModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !$('#pdfExportModal').classList.contains('hidden')) closePdfModal();
+  });
 
   // ==========================================================================
   // VIEW: ÔN THI (TÁCH RIÊNG LÝ THUYẾT & BÀI TẬP THEO ĐẶC TẢ)
